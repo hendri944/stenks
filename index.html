@@ -350,18 +350,44 @@
       .wajah[data-ekspresi="kaget"] .mata-putih{transform:scale(1.12);transform-origin:center;transform-box:fill-box}
       .wajah .mata-putih{transition:transform .22s ease}
 
-      /* ---------- pemilih bahasa ---------- */
-      .bahasa{display:flex;gap:.4rem;flex-wrap:wrap;padding:.7rem 0 .2rem}
-      .bahasa button{
-        flex:1 1 6.5rem;cursor:pointer;
-        font-family:"IBM Plex Mono","Noto Sans JP","Noto Sans SC","Noto Sans Arabic",monospace;
-        font-weight:700;font-size:.85rem;color:var(--ink);
-        background:rgba(8,32,140,.65);border:2px solid var(--line);padding:.55rem .6rem;
+      /* ---------- pemilih bahasa: bendera di pojok atas ---------- */
+      .bahasa-wrap{position:relative;z-index:30;margin-inline-start:auto}
+      .tombol-bahasa{
+        display:inline-flex;align-items:center;gap:.45rem;cursor:pointer;
+        background:rgba(8,32,140,.65);border:2px solid var(--line);border-radius:999px;
+        padding:.5rem .75rem .5rem .6rem;color:var(--ink);
+        transition:border-color .15s ease, background .15s ease;
       }
-      .bahasa button:hover{border-color:var(--amber)}
+      .tombol-bahasa:hover,.tombol-bahasa[aria-expanded="true"]{border-color:var(--amber);background:rgba(13,51,196,.75)}
+      .tombol-bahasa:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+      .bendera-aktif{display:inline-flex;line-height:0}
+      .bendera-aktif svg{width:30px;height:21px;display:block;border-radius:4px;border:2px solid rgba(5,7,15,.65)}
+      .panah-bahasa{color:var(--amber);font-size:.8rem;line-height:1;transition:transform .18s ease}
+      .tombol-bahasa[aria-expanded="true"] .panah-bahasa{transform:rotate(180deg)}
+      .bahasa{
+        position:absolute;top:calc(100% + .55rem);inset-inline-end:0;
+        display:grid;grid-template-columns:repeat(4,auto);gap:.45rem;
+        background:linear-gradient(165deg,var(--panel2),var(--panel));
+        border:3px solid var(--black);box-shadow:6px 6px 0 var(--black);
+        padding:.6rem;animation:munculBahasa .16s ease;
+      }
+      .bahasa[hidden]{display:none}
+      @keyframes munculBahasa{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+      .bahasa button{
+        width:3.45rem;height:2.95rem;display:grid;place-items:center;cursor:pointer;
+        background:rgba(5,20,99,.55);border:2px solid var(--line);border-radius:10px;padding:0;
+        transition:border-color .15s ease, transform .15s ease, background .15s ease;
+      }
+      .bahasa button svg{width:34px;height:24px;display:block;border-radius:4px;border:2px solid rgba(5,7,15,.65)}
+      .bahasa button:hover{border-color:var(--amber);transform:translateY(-1px)}
+      .bahasa button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
       .bahasa button.aktif{
-        background:var(--orange);color:var(--black);border-color:var(--black);
+        background:var(--orange);border-color:var(--black);
         box-shadow:3px 3px 0 var(--black);
+      }
+      @media (max-width:860px){
+        .nav-links{order:3;width:100%}
+        .bahasa-wrap{order:2}
       }
 
       /* ---------- font per bahasa ---------- */
@@ -388,7 +414,8 @@
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
         .ticker-track{animation:none}
-        .btn,.meter i,.pump-foto img{transition:none}
+        .btn,.meter i,.pump-foto img,.tombol-bahasa,.bahasa button,.panah-bahasa{transition:none}
+        .bahasa{animation:none}
         .wajah-overlay svg,.hero-foto .bingkai.goyang,.wajah .kilau,.wajah .pupil-bintang{animation:none}
         .wajah .pupil,.wajah .alis,.wajah .mulut,.wajah .kelopak{transition:none}
       }
@@ -420,16 +447,24 @@
           <a href="#roadmap" data-i18n="navRoad">Roadmap</a>
           <a href="#faq" data-i18n="navFaq">FAQ</a>
         </div>
+        <div class="bahasa-wrap">
+          <button type="button" class="tombol-bahasa" id="tombolBahasa"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="pilihBahasa"
+                  aria-label="Pilih bahasa" title="Bahasa Indonesia">
+            <span class="bendera-aktif" id="benderaAktif" aria-hidden="true"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><rect width="30" height="10.5" fill="#e70011"/></svg></span>
+            <span class="panah-bahasa" aria-hidden="true">▾</span>
+          </button>
+          <div class="bahasa" id="pilihBahasa" role="group" aria-label="Pilih bahasa" hidden>
+            <button type="button" data-lang="id" class="aktif" aria-pressed="true" title="Bahasa Indonesia" aria-label="Bahasa Indonesia"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><rect width="30" height="10.5" fill="#e70011"/></svg></button>
+            <button type="button" data-lang="en" aria-pressed="false" title="English" aria-label="English"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#012169"/><path d="M0 0L30 21M30 0L0 21" stroke="#fff" stroke-width="4.2"/><path d="M0 0L30 21M30 0L0 21" stroke="#c8102e" stroke-width="1.7"/><rect x="12.4" width="5.2" height="21" fill="#fff"/><rect y="7.9" width="30" height="5.2" fill="#fff"/><rect x="13.5" width="3" height="21" fill="#c8102e"/><rect y="9" width="30" height="3" fill="#c8102e"/></svg></button>
+            <button type="button" data-lang="ja" aria-pressed="false" title="日本語" aria-label="日本語"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><circle cx="15" cy="10.5" r="4.4" fill="#bc002d"/></svg></button>
+            <button type="button" data-lang="zh" aria-pressed="false" title="中文" aria-label="中文"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#de2910"/><g fill="#ffde00"><path d="M0-1L.22-.31L.95-.31L.36.12L.59.81L0 .38L-.59.81L-.36.12L-.95-.31L-.22-.31Z" transform="translate(6 5.6) scale(3.1)"/><path d="M0-1L.22-.31L.95-.31L.36.12L.59.81L0 .38L-.59.81L-.36.12L-.95-.31L-.22-.31Z" transform="translate(11.4 2.4) scale(1.05)"/><path d="M0-1L.22-.31L.95-.31L.36.12L.59.81L0 .38L-.59.81L-.36.12L-.95-.31L-.22-.31Z" transform="translate(13 5) scale(1.05)"/><path d="M0-1L.22-.31L.95-.31L.36.12L.59.81L0 .38L-.59.81L-.36.12L-.95-.31L-.22-.31Z" transform="translate(13 8.2) scale(1.05)"/><path d="M0-1L.22-.31L.95-.31L.36.12L.59.81L0 .38L-.59.81L-.36.12L-.95-.31L-.22-.31Z" transform="translate(11.4 10.8) scale(1.05)"/></g></svg></button>
+            <button type="button" data-lang="ru" aria-pressed="false" title="Русский" aria-label="Русский"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#fff"/><rect y="7" width="30" height="7" fill="#0039a6"/><rect y="14" width="30" height="7" fill="#d52b1e"/></svg></button>
+            <button type="button" data-lang="vi" aria-pressed="false" title="Tiếng Việt" aria-label="Tiếng Việt"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#da251d"/><path d="M0-1L.22-.31L.95-.31L.36.12L.59.81L0 .38L-.59.81L-.36.12L-.95-.31L-.22-.31Z" transform="translate(15 10.5) scale(4.6)" fill="#ffde00"/></svg></button>
+            <button type="button" data-lang="ar" aria-pressed="false" title="العربية" aria-label="العربية"><svg viewBox="0 0 30 21" aria-hidden="true"><rect width="30" height="21" fill="#165d31"/><text x="15" y="8.6" text-anchor="middle" font-size="3.6" fill="#fff" font-family="'Noto Sans Arabic',sans-serif" font-weight="700" textLength="22" lengthAdjust="spacingAndGlyphs">لا إله إلا الله</text><path d="M7 14.6H21.5M21.5 14.6l2.4-1.1-1 2.2z" stroke="#fff" stroke-width="1.1" fill="#fff"/></svg></button>
+          </div>
+        </div>
       </nav>
-      <div class="bahasa" id="pilihBahasa" role="group" aria-label="Pilih bahasa">
-        <button type="button" data-lang="id" class="aktif" aria-pressed="true">Indonesia</button>
-        <button type="button" data-lang="en" aria-pressed="false">English</button>
-        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
-        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
-        <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
-        <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
-        <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
-      </div>
     </header>
 
     <main class="wrap" id="atas">
@@ -1377,6 +1412,40 @@
             if (b) terapkan(b.getAttribute('data-lang'));
           });
         }
+      })();
+    </script>
+    <script>
+      /* panel bendera bahasa di pojok atas: buka/tutup + sinkron bendera aktif */
+      (function () {
+        var tombol = document.getElementById('tombolBahasa');
+        var panel = document.getElementById('pilihBahasa');
+        var benderaAktif = document.getElementById('benderaAktif');
+        if (!tombol || !panel) return;
+        var bungkus = tombol.closest('.bahasa-wrap');
+
+        function aturBuka(buka) {
+          panel.hidden = !buka;
+          tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        }
+        tombol.addEventListener('click', function () { aturBuka(panel.hidden); });
+        panel.addEventListener('click', function (e) {
+          if (e.target.closest('button[data-lang]')) aturBuka(false);
+        });
+        document.addEventListener('click', function (e) {
+          if (!panel.hidden && bungkus && !bungkus.contains(e.target)) aturBuka(false);
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !panel.hidden) { aturBuka(false); tombol.focus(); }
+        });
+        document.addEventListener('stenks:bahasa', function (e) {
+          var aktif = panel.querySelector('button[data-lang="' + e.detail.lang + '"]');
+          if (aktif && benderaAktif) {
+            var svg = aktif.querySelector('svg');
+            if (svg) benderaAktif.innerHTML = svg.outerHTML;
+            tombol.title = aktif.title;
+          }
+          tombol.setAttribute('aria-label', panel.getAttribute('aria-label') || 'Pilih bahasa');
+        });
       })();
     </script>
     <script>
