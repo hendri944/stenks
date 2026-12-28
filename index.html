@@ -124,6 +124,17 @@
       .stat b{display:block;font-family:"Archivo Black",sans-serif;font-size:1.3rem;color:var(--amber)}
       .stat small{color:var(--faint);font-weight:700;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase}
 
+      .ca-hero{
+        margin:0 0 1.8rem;max-width:36rem;background:#04104a;
+        border:3px solid var(--amber);box-shadow:6px 6px 0 var(--black);padding:1rem 1.1rem;
+      }
+      .ca-hero .label-ca{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--faint)}
+      .ca-hero-baris{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:.55rem}
+      .ca-alamat{
+        font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:.92rem;line-height:1.5;
+        color:var(--amber);word-break:break-all;direction:ltr;unicode-bidi:isolate;flex:1 1 15rem;
+      }
+      .ca-hero .btn{padding:.65rem 1rem;font-size:.92rem}
       .hero-foto{position:relative;justify-self:center;width:min(480px,100%)}
       .hero-foto .bingkai{
         border:4px solid var(--black);box-shadow:12px 12px 0 var(--black);
@@ -247,11 +258,11 @@
       }
       .langkah b{display:block;margin-bottom:.2rem}
       .langkah span{color:var(--muted)}
-      .ca-kotak{background:#04104a;border:3px dashed var(--amber);padding:1.3rem}
+      .ca-kotak{background:#04104a;border:3px solid var(--amber);box-shadow:6px 6px 0 var(--black);padding:1.3rem}
       .ca-kotak .label-ca{font-family:"IBM Plex Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--faint)}
-      .ca-kotak .nilai{font-family:"Archivo Black",sans-serif;font-size:1.35rem;margin:.5rem 0 .7rem;color:var(--amber)}
+      .ca-kotak .nilai{font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:1.02rem;line-height:1.55;margin:.5rem 0 .7rem;color:var(--amber);word-break:break-all;direction:ltr;unicode-bidi:isolate;text-align:left}
       .ca-kotak p{color:var(--muted);margin:0 0 1.1rem;font-size:.95rem}
-      #umpanSalin{font-weight:700;color:#3ddc84;min-height:1.4em;margin:.7rem 0 0}
+      #umpanSalin,.umpan-salin{font-weight:700;color:#3ddc84;min-height:1.4em;margin:.7rem 0 0;overflow-wrap:anywhere}
 
       /* ---------- faq ---------- */
       .faq details{border:3px solid var(--black);background:rgba(8,32,140,.7);box-shadow:5px 5px 0 var(--black);margin-bottom:1rem}
@@ -263,7 +274,7 @@
       .faq summary::after{content:"▲";color:var(--amber);font-size:.85rem;transition:transform .2s ease;flex:none}
       .faq details[open] summary::after{transform:rotate(180deg)}
       .faq .jawab{padding:0 1.3rem 1.2rem;color:var(--muted)}
-      .faq .jawab p{margin:0}
+      .faq .jawab p{margin:0;overflow-wrap:anywhere}
 
       footer{border-top:3px solid var(--orange);background:rgba(3,10,48,.75);padding:2.2rem 0 calc(2.2rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
       footer .besar{font-family:"Archivo Black",sans-serif;font-size:clamp(1.6rem,5vw,2.4rem)}
@@ -508,6 +519,14 @@
             <a class="btn btn-oranye" href="#pump" data-i18n="ctaPump">▲ Main Grafik Pump</a>
             <a class="btn btn-garis" href="#lore" data-i18n="ctaLore">Baca Lore-nya</a>
           </div>
+          <div class="ca-hero">
+            <span class="label-ca" data-i18n="caLabel">ALAMAT KONTRAK (CA) RESMI</span>
+            <div class="ca-hero-baris">
+              <code class="ca-alamat" dir="ltr">CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump</code>
+              <button class="btn btn-oranye tombol-salin-ca" type="button" data-umpan="umpanSalinHero" data-i18n="btnSalin">Salin alamat token</button>
+            </div>
+            <p id="umpanSalinHero" class="umpan-salin" aria-live="polite"></p>
+          </div>
           <div class="stat-row">
             <div class="stat"><b>100%</b><small data-i18n="statMeme">Meme</small></div>
             <div class="stat"><b>0%</b><small data-i18n="statJanji">Janji manis</small></div>
@@ -679,10 +698,11 @@
           </ol>
           <div class="ca-kotak">
             <span class="label-ca" data-i18n="caLabel">ALAMAT KONTRAK (CA) RESMI</span>
-            <p class="nilai" data-i18n="caNilai">Belum ditampilkan</p>
-            <p data-i18n-html="caP">CA resmi $STENKS akan dipasang di kotak ini setelah rilis. Selama kotak ini masih
-            kosong, anggap semua CA $STENKS yang beredar di luar sana <b>bukan</b> dari sini.</p>
-            <button class="btn btn-oranye" id="tombolSalin" type="button" data-i18n="btnSalin">Salin ticker $STENKS</button>
+            <p class="nilai" data-i18n="caNilai" dir="ltr">CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump</p>
+            <p data-i18n-html="caP">Ini alamat resmi $STENKS. Cocokkan setiap karakternya sebelum transaksi —
+            token palsu dengan nama mirip bisa beredar. Kalau alamatnya beda satu huruf saja,
+            itu <b>bukan</b> $STENKS yang ini.</p>
+            <button class="btn btn-oranye tombol-salin-ca" id="tombolSalin" type="button" data-umpan="umpanSalin" data-i18n="btnSalin">Salin alamat token</button>
             <p id="umpanSalin" aria-live="polite"></p>
           </div>
         </div>
@@ -710,8 +730,9 @@
         </details>
         <details>
           <summary data-i18n="faq4Q">Di mana alamat kontrak resminya?</summary>
-          <div class="jawab"><p data-i18n="faq4P">Belum ditampilkan di halaman ini. Setelah rilis, CA resmi dipasang di kotak
-          “Alamat Kontrak” di atas. CA dari sumber lain — komentar, DM, grup — anggap palsu sampai terbukti sebaliknya.</p></div>
+          <div class="jawab"><p data-i18n="faq4P">Di kotak “Alamat Kontrak” di atas: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump.
+          Salin langsung dari sana dan cocokkan setiap karakternya. CA dari sumber lain — komentar, DM, grup —
+          anggap palsu kalau tidak sama persis.</p></div>
         </details>
         <details>
           <summary data-i18n="faq5Q">Apakah ini saran finansial?</summary>
@@ -814,9 +835,9 @@
           langkah3B: 'DYOR, then cross your arms',
           langkah3P: 'Read, verify, then decide for yourself. Nobody can promise the arrow always points up.',
           caLabel: 'OFFICIAL CONTRACT ADDRESS (CA)',
-          caNilai: 'Not shown yet',
-          caP: 'The official $STENKS CA will be placed in this box after launch. While this box is still empty, treat every $STENKS CA floating around out there as <b>not</b> from here.',
-          btnSalin: 'Copy the $STENKS ticker',
+          caNilai: 'CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
+          caP: 'This is the official $STENKS address. Check every character before you transact — fake tokens with similar names can circulate. If even one letter differs, it is <b>not</b> this $STENKS.',
+          btnSalin: 'Copy the token address',
           faqJudul: 'Frequently <span class="kuning">asked</span>',
           faqSub: 'Short answers, as honest as the mascot’s face.',
           faq1Q: 'What is $STENKS?',
@@ -826,13 +847,13 @@
           faq3Q: 'Is the pump chart above the real price?',
           faq3P: 'No. It’s an interactive toy in your browser: every click raises the line. The real price can only be checked on official markets after the token launches, and it won’t move that smoothly.',
           faq4Q: 'Where is the official contract address?',
-          faq4P: 'Not shown on this page yet. After launch, the official CA will be placed in the “Contract Address” box above. A CA from anywhere else — comments, DMs, groups — should be treated as fake until proven otherwise.',
+          faq4P: 'In the “Contract Address” box above: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump. Copy it straight from there and check every character. A CA from anywhere else — comments, DMs, groups — should be treated as fake unless it matches exactly.',
           faq5Q: 'Is this financial advice?',
           faq5P: 'Absolutely not. This is a meme page. The decision to buy or not is entirely yours, and so is the risk. Do your own research (DYOR) and don’t use money you need.',
           footerBesar: '$STENKS <span>▲</span> deadpan face, rising arrow.',
           footerP: '$STENKS is a meme/parody project. The content of this page is for entertainment, not financial advice, not an invitation to buy, and not a promise of profit. Meme tokens are high-risk and can lose all their value. Always verify the contract address from official sources and do your own research.',
-          salinOk: 'Ticker $STENKS copied. Face stays deadpan.',
-          salinGagal: 'Couldn’t copy automatically — the ticker is: $STENKS',
+          salinOk: 'Token address copied. Face stays deadpan.',
+          salinGagal: 'Couldn’t copy automatically — the address is: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
           pesan: [
             [0, 'DEADPAN', '<b>Still deadpan.</b> The face hasn’t moved. Hit PUMP to start the chaos.'],
             [1, 'SMELLY', '<b>The smell is starting.</b> One pump. The eyebrows… still not moving.'],
@@ -918,9 +939,9 @@
           langkah3B: 'DYORして、腕を組む',
           langkah3P: '読んで、確認して、自分で決める。矢印が常に上を向くと約束できる人はいない。',
           caLabel: '公式コントラクトアドレス（CA）',
-          caNilai: 'まだ表示されていません',
-          caP: '公式の$STENKS CAはリリース後にこのボックスに掲載されます。このボックスが空の間は、外に出回るすべての$STENKS CAはここ発では<b>ない</b>ものとして扱ってください。',
-          btnSalin: '$STENKSティッカーをコピー',
+          caNilai: 'CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
+          caP: 'これが$STENKSの公式アドレスです。取引前に一文字ずつ確認してください。似た名前の偽トークンが出回ることがあります。一文字でも違えば、これはこの$STENKSでは<b>ありません</b>。',
+          btnSalin: 'トークンアドレスをコピー',
           faqJudul: 'よくある<span class="kuning">質問</span>',
           faqSub: '短い答え、マスコットの顔と同じくらい正直に。',
           faq1Q: '$STENKSとは？',
@@ -930,13 +951,13 @@
           faq3Q: '上のパンプチャートは本物の価格？',
           faq3P: '違う。ブラウザ内のインタラクティブなおもちゃで、クリックするたびに線が上がる。本物の価格はトークンのリリース後に公式市場でのみ確認でき、こんなに滑らかには動かない。',
           faq4Q: '公式コントラクトアドレスはどこ？',
-          faq4P: 'このページにはまだ表示されていない。リリース後、公式CAは上の「コントラクトアドレス」ボックスに掲載される。それ以外の場所――コメント、DM、グループ――のCAは、反証がない限り偽物として扱うこと。',
+          faq4P: '上の「コントラクトアドレス」ボックスにあります：CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump。そこから直接コピーして、一文字ずつ確認してください。それ以外の場所――コメント、DM、グループ――のCAは、完全に一致しない限り偽物として扱うこと。',
           faq5Q: 'これは金融アドバイス？',
           faq5P: 'まったく違う。これはミームのページだ。買うか買わないかの決定は完全にあなたのもので、リスクもあなたのもの。自分で調べて（DYOR）、必要なお金は使わないこと。',
           footerBesar: '$STENKS <span>▲</span> 無表情、上がる矢印。',
           footerP: '$STENKSはミーム／パロディプロジェクトです。このページの内容はエンタメ用であり、金融アドバイスでも、購入の勧誘でも、利益の約束でもありません。ミームトークンは高リスクで、価値のすべてを失う可能性があります。コントラクトアドレスは常に公式情報源で確認し、自分で調べてください。',
-          salinOk: '$STENKSティッカーをコピーしました。顔は無表情のまま。',
-          salinGagal: '自動コピーに失敗しました――ティッカーは $STENKS です',
+          salinOk: 'トークンアドレスをコピーしました。顔は無表情のまま。',
+          salinGagal: '自動コピーに失敗しました――アドレスは CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump です',
           pesan: [
             [0, '無表情', '<b>まだ無表情。</b>顔は動いていない。PUMPを押して混乱を始めよう。'],
             [1, '匂い始めた', '<b>匂いがし始めた。</b>パンプ1回。眉毛は…まだ動かない。'],
@@ -1022,9 +1043,9 @@
           langkah3B: 'DYOR，然后交叉双臂',
           langkah3P: '阅读、核实，再自己做决定。没人能保证箭头永远向上。',
           caLabel: '官方合约地址（CA）',
-          caNilai: '尚未显示',
-          caP: '$STENKS 的官方 CA 将在发布后放在这个框里。只要这个框还是空的，外面流传的所有 $STENKS CA 都应视为<b>不是</b>来自这里。',
-          btnSalin: '复制 $STENKS 代码',
+          caNilai: 'CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
+          caP: '这是 $STENKS 的官方地址。交易前请逐字核对——名称相似的假代币可能会流传。只要有一个字母不同，就<b>不是</b>这个 $STENKS。',
+          btnSalin: '复制代币地址',
           faqJudul: '常见<span class="kuning">问题</span>',
           faqSub: '简短的回答，和吉祥物的脸一样诚实。',
           faq1Q: '什么是 $STENKS？',
@@ -1034,13 +1055,13 @@
           faq3Q: '上面的拉盘图表是真实价格吗？',
           faq3P: '不是。它是你浏览器里的互动玩具：每点一次，线就上升一次。真实价格只能在代币发布后在官方市场查看，而且不会动得这么顺滑。',
           faq4Q: '官方合约地址在哪里？',
-          faq4P: '这个页面上还没有显示。发布后，官方 CA 会放在上面的“合约地址”框里。来自其他地方——评论、私信、群组——的 CA，在证明相反之前都应视为假的。',
+          faq4P: '在上面的“合约地址”框里：CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump。请直接从那里复制，并逐字核对。来自其他地方——评论、私信、群组——的 CA，只要不完全一致，都应视为假的。',
           faq5Q: '这是财务建议吗？',
           faq5P: '完全不是。这是一个 meme 页面。买或不买的决定完全属于你，风险也属于你。自己做研究（DYOR），不要用你需要的钱。',
           footerBesar: '$STENKS <span>▲</span> 面无表情，箭头向上。',
           footerP: '$STENKS 是一个 meme/戏仿项目。本页内容仅供娱乐，不是财务建议，不是购买邀请，也不是盈利承诺。Meme 代币风险很高，可能失去全部价值。始终通过官方渠道核实合约地址，并自己做研究。',
-          salinOk: '已复制 $STENKS 代码。表情依然面无表情。',
-          salinGagal: '自动复制失败——代码是：$STENKS',
+          salinOk: '已复制代币地址。表情依然面无表情。',
+          salinGagal: '自动复制失败——地址是：CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
           pesan: [
             [0, '面无表情', '<b>依然面无表情。</b>脸还没动。按下 PUMP，开始混乱。'],
             [1, '有味道了', '<b>味道开始飘出来了。</b>拉盘一次。眉毛……还是没动。'],
@@ -1126,9 +1147,9 @@
           langkah3B: 'DYOR, затем скрести руки',
           langkah3P: 'Читай, проверяй и решай сам. Никто не может обещать, что стрелка всегда будет показывать вверх.',
           caLabel: 'ОФИЦИАЛЬНЫЙ АДРЕС КОНТРАКТА (CA)',
-          caNilai: 'Пока не показан',
-          caP: 'Официальный CA $STENKS появится в этом окошке после запуска. Пока оно пустое, считай любой CA $STENKS, гуляющий снаружи, <b>не</b> отсюда.',
-          btnSalin: 'Скопировать тикер $STENKS',
+          caNilai: 'CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
+          caP: 'Это официальный адрес $STENKS. Перед сделкой сверь каждый символ — могут ходить поддельные токены с похожими названиями. Если отличается хоть одна буква, это <b>не</b> этот $STENKS.',
+          btnSalin: 'Скопировать адрес токена',
           faqJudul: 'Часто <span class="kuning">спрашивают</span>',
           faqSub: 'Короткие ответы, честные, как лицо талисмана.',
           faq1Q: 'Что такое $STENKS?',
@@ -1138,13 +1159,13 @@
           faq3Q: 'График пампа выше — настоящая цена?',
           faq3P: 'Нет. Это интерактивная игрушка в твоём браузере: каждый клик поднимает линию. Настоящую цену можно посмотреть только на официальных рынках после запуска токена, и двигаться она будет не так гладко.',
           faq4Q: 'Где официальный адрес контракта?',
-          faq4P: 'На этой странице пока не показан. После запуска официальный CA появится в окошке «Адрес контракта» выше. CA из любого другого места — комментариев, личных сообщений, групп — считай поддельным, пока не доказано обратное.',
+          faq4P: 'В окошке «Адрес контракта» выше: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump. Копируй прямо оттуда и сверяй каждый символ. CA из любого другого места — комментариев, личных сообщений, групп — считай поддельным, если он не совпадает полностью.',
           faq5Q: 'Это финансовый совет?',
           faq5P: 'Совершенно нет. Это мем-страница. Решение покупать или нет — полностью твоё, и риск тоже твой. Проводи собственное исследование (DYOR) и не используй деньги, которые тебе нужны.',
           footerBesar: '$STENKS <span>▲</span> каменное лицо, растущая стрелка.',
           footerP: '$STENKS — мем/пародийный проект. Содержание этой страницы — для развлечения, а не финансовый совет, не приглашение покупать и не обещание прибыли. Мем-токены высокорискованны и могут потерять всю стоимость. Всегда проверяй адрес контракта в официальных источниках и проводи собственное исследование.',
-          salinOk: 'Тикер $STENKS скопирован. Лицо остаётся каменным.',
-          salinGagal: 'Не удалось скопировать автоматически — тикер: $STENKS',
+          salinOk: 'Адрес токена скопирован. Лицо остаётся каменным.',
+          salinGagal: 'Не удалось скопировать автоматически — адрес: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
           pesan: [
             [0, 'КАМЕННОЕ', '<b>Всё ещё каменное.</b> Лицо не двинулось. Нажми PUMP, чтобы начать хаос.'],
             [1, 'ПАХНЕТ', '<b>Запах начинается.</b> Один памп. Брови… всё ещё не двигаются.'],
@@ -1230,9 +1251,9 @@
           langkah3B: 'DYOR, rồi khoanh tay',
           langkah3P: 'Đọc, kiểm chứng, rồi tự quyết định. Không ai hứa được mũi tên luôn chỉ lên.',
           caLabel: 'ĐỊA CHỈ HỢP ĐỒNG (CA) CHÍNH THỨC',
-          caNilai: 'Chưa hiển thị',
-          caP: 'CA chính thức của $STENKS sẽ được đặt vào ô này sau khi ra mắt. Khi ô này còn trống, hãy coi mọi CA $STENKS trôi nổi ngoài kia là <b>không</b> phải từ đây.',
-          btnSalin: 'Sao chép mã $STENKS',
+          caNilai: 'CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
+          caP: 'Đây là địa chỉ chính thức của $STENKS. Hãy kiểm tra từng ký tự trước khi giao dịch — token giả với tên tương tự có thể xuất hiện. Chỉ cần khác một chữ cái thì đó <b>không</b> phải $STENKS này.',
+          btnSalin: 'Sao chép địa chỉ token',
           faqJudul: 'Câu hỏi <span class="kuning">thường gặp</span>',
           faqSub: 'Câu trả lời ngắn gọn, trung thực như gương mặt linh vật.',
           faq1Q: '$STENKS là gì?',
@@ -1242,13 +1263,13 @@
           faq3Q: 'Biểu đồ pump ở trên là giá thật à?',
           faq3P: 'Không. Đó là đồ chơi tương tác trong trình duyệt của bạn: mỗi cú nhấp làm đường đi lên. Giá thật chỉ xem được ở thị trường chính thức sau khi token ra mắt, và nó sẽ không chạy mượt như vậy đâu.',
           faq4Q: 'Địa chỉ hợp đồng chính thức ở đâu?',
-          faq4P: 'Chưa hiển thị trên trang này. Sau khi ra mắt, CA chính thức sẽ được đặt vào ô “Địa chỉ hợp đồng” ở trên. CA từ nơi khác — bình luận, tin nhắn riêng, nhóm — hãy coi là giả cho đến khi được chứng minh ngược lại.',
+          faq4P: 'Trong ô “Địa chỉ hợp đồng” ở trên: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump. Hãy sao chép trực tiếp từ đó và kiểm tra từng ký tự. CA từ nơi khác — bình luận, tin nhắn riêng, nhóm — hãy coi là giả nếu không khớp hoàn toàn.',
           faq5Q: 'Đây có phải lời khuyên tài chính không?',
           faq5P: 'Hoàn toàn không. Đây là trang meme. Quyết định mua hay không hoàn toàn là của bạn, rủi ro cũng vậy. Hãy tự nghiên cứu (DYOR) và đừng dùng tiền bạn cần.',
           footerBesar: '$STENKS <span>▲</span> mặt lạnh, mũi tên tăng.',
           footerP: '$STENKS là dự án meme/nhại. Nội dung trang này để giải trí, không phải lời khuyên tài chính, không phải lời mời mua, và không phải lời hứa lợi nhuận. Token meme rủi ro cao và có thể mất toàn bộ giá trị. Luôn kiểm chứng địa chỉ hợp đồng từ nguồn chính thức và tự nghiên cứu.',
-          salinOk: 'Đã sao chép mã $STENKS. Mặt vẫn lạnh.',
-          salinGagal: 'Không sao chép tự động được — mã là: $STENKS',
+          salinOk: 'Đã sao chép địa chỉ token. Mặt vẫn lạnh.',
+          salinGagal: 'Không sao chép tự động được — địa chỉ là: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
           pesan: [
             [0, 'MẶT LẠNH', '<b>Vẫn mặt lạnh.</b> Gương mặt chưa nhúc nhích. Nhấn PUMP để bắt đầu hỗn loạn.'],
             [1, 'BỐC MÙI', '<b>Mùi bắt đầu bốc lên.</b> Một lần pump. Lông mày… vẫn không động đậy.'],
@@ -1334,9 +1355,9 @@
           langkah3B: 'ابحث بنفسك، ثم اعقد ذراعيك',
           langkah3P: 'اقرأ، تحقق، ثم قرر بنفسك. لا أحد يستطيع أن يعد بأن السهم سيشير دائمًا إلى الأعلى.',
           caLabel: 'عنوان العقد الرسمي (CA)',
-          caNilai: 'غير معروض بعد',
-          caP: 'سيوضع عنوان عقد $STENKS الرسمي في هذا المربع بعد الإطلاق. وطالما هذا المربع فارغ، اعتبر كل عنوان عقد $STENKS متداول في الخارج <b>ليس</b> من هنا.',
-          btnSalin: 'انسخ رمز $STENKS',
+          caNilai: 'CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
+          caP: 'هذا هو عنوان $STENKS الرسمي. تحقق من كل حرف قبل أي معاملة — قد تنتشر توكنات مزيفة بأسماء مشابهة. إذا اختلف حرف واحد فقط، فهذا <b>ليس</b> $STENKS هذا.',
+          btnSalin: 'انسخ عنوان التوكن',
           faqJudul: 'أسئلة <span class="kuning">شائعة</span>',
           faqSub: 'إجابات قصيرة، صادقة كوجه التميمة.',
           faq1Q: 'ما هو $STENKS؟',
@@ -1346,13 +1367,13 @@
           faq3Q: 'هل مخطط الضخ أعلاه هو السعر الحقيقي؟',
           faq3P: 'لا. إنه لعبة تفاعلية في متصفحك: كل نقرة ترفع الخط. السعر الحقيقي لا يمكن التحقق منه إلا في الأسواق الرسمية بعد إطلاق التوكن، ولن يتحرك بهذه السلاسة.',
           faq4Q: 'أين عنوان العقد الرسمي؟',
-          faq4P: 'غير معروض على هذه الصفحة بعد. بعد الإطلاق، سيوضع العنوان الرسمي في مربع «عنوان العقد» أعلاه. أي عنوان من مكان آخر — تعليقات، رسائل خاصة، مجموعات — اعتبره مزيفًا حتى يثبت العكس.',
+          faq4P: 'في مربع «عنوان العقد» أعلاه: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump. انسخه مباشرة من هناك وتحقق من كل حرف. أي عنوان من مكان آخر — تعليقات، رسائل خاصة، مجموعات — اعتبره مزيفًا ما لم يطابق تمامًا.',
           faq5Q: 'هل هذه نصيحة مالية؟',
           faq5P: 'إطلاقًا لا. هذه صفحة ميم. قرار الشراء أو عدمه لك بالكامل، والمخاطرة أيضًا. ابحث بنفسك ولا تستخدم مالًا تحتاجه.',
           footerBesar: '$STENKS <span>▲</span> وجه جامد، سهم صاعد.',
           footerP: '$STENKS مشروع ميم/ساخر. محتوى هذه الصفحة للترفيه، وليس نصيحة مالية، ولا دعوة للشراء، ولا وعدًا بالربح. توكنات الميم عالية المخاطر وقد تفقد قيمتها بالكامل. تحقق دائمًا من عنوان العقد من مصادر رسمية وابحث بنفسك.',
-          salinOk: 'نُسخ رمز $STENKS. الوجه يبقى جامدًا.',
-          salinGagal: 'تعذر النسخ التلقائي — الرمز هو: $STENKS',
+          salinOk: 'نُسخ عنوان التوكن. الوجه يبقى جامدًا.',
+          salinGagal: 'تعذر النسخ التلقائي — العنوان هو: CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump',
           pesan: [
             [0, 'جامد', '<b>ما زال جامدًا.</b> الوجه لم يتحرك. اضغط PUMP لبدء الفوضى.'],
             [1, 'بدأت الرائحة', '<b>الرائحة تبدأ.</b> ضخة واحدة. الحاجبان… ما زالا لا يتحركان.'],
@@ -1604,25 +1625,28 @@
         perbaruiStatus();
         document.addEventListener('stenks:bahasa', perbaruiStatus);
 
-        // salin ticker
-        var tombolSalin = document.getElementById('tombolSalin');
-        var umpanSalin = document.getElementById('umpanSalin');
-        tombolSalin.addEventListener('click', function () {
-          function berhasil() { umpanSalin.textContent = (window.STENKS_I18N && window.STENKS_I18N.salinOk) || 'Ticker $STENKS tersalin. Wajah tetap datar.'; }
-          function gagal() { umpanSalin.textContent = (window.STENKS_I18N && window.STENKS_I18N.salinGagal) || 'Gagal menyalin otomatis — ticker-nya: $STENKS'; }
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('$STENKS').then(berhasil, gagal);
-          } else {
-            var ta = document.createElement('textarea');
-            ta.value = '$STENKS';
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy') ? berhasil() : gagal(); }
-            catch (e) { gagal(); }
-            document.body.removeChild(ta);
-          }
+        // salin alamat token resmi (tombol di hero + di kotak CA)
+        var ALAMAT_TOKEN = 'CnBww1C8QMhUnuia6GogPdAkXPTymMt4PTrqtFcNpump';
+        document.querySelectorAll('.tombol-salin-ca').forEach(function (tombolSalin) {
+          tombolSalin.addEventListener('click', function () {
+            var umpanSalin = document.getElementById(tombolSalin.getAttribute('data-umpan')) ||
+              document.getElementById('umpanSalin');
+            function berhasil() { if (umpanSalin) umpanSalin.textContent = (window.STENKS_I18N && window.STENKS_I18N.salinOk) || 'Alamat token tersalin. Wajah tetap datar.'; }
+            function gagal() { if (umpanSalin) umpanSalin.textContent = (window.STENKS_I18N && window.STENKS_I18N.salinGagal) || ('Gagal menyalin otomatis — alamatnya: ' + ALAMAT_TOKEN); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(ALAMAT_TOKEN).then(berhasil, gagal);
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = ALAMAT_TOKEN;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy') ? berhasil() : gagal(); }
+              catch (e) { gagal(); }
+              document.body.removeChild(ta);
+            }
+          });
         });
 
         /* ================= WAJAH HIDUP =================
