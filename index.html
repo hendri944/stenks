@@ -11,7 +11,7 @@
     <title>$STENKS — Bukan Stonks, Ini Stenks</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Pacifico&family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;700;800&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -304,23 +304,41 @@
       .wajah-overlay svg{width:100%;height:100%;display:block;overflow:visible}
       .hero-foto .bingkai{cursor:pointer}
       .hero-foto .bingkai:focus-visible{outline:4px solid var(--cyan);outline-offset:4px}
-      /* ajakan sentuh: label kecil yang tenang, cukup melayang pelan.
-         Font brush script tebal ala Bownjax (Pacifico, versi gratisnya) */
-      .chip-sentuh{
-        position:absolute;bottom:3.1rem;right:.7rem;z-index:2;pointer-events:none;
-        max-width:90%;white-space:nowrap;
-        font-family:"Pacifico","Archivo","Noto Sans",cursive;font-weight:400;
-        font-size:clamp(.95rem,3.8vw,1.12rem);line-height:1.35;color:var(--black);
+      /* ajakan sentuh: logo tangan menekan dengan lingkaran riak,
+         bergerak menekan-nekan seperti logo sentuh pada umumnya */
+      .logo-sentuh{
+        position:absolute;bottom:2.7rem;right:.7rem;z-index:2;pointer-events:none;
+        width:clamp(74px,17vw,92px);aspect-ratio:1;
         background:var(--amber);
-        border:2px solid var(--black);border-radius:999px;
-        padding:.3rem 1rem .5rem;
-        box-shadow:3px 3px 0 var(--black);
+        border:3px solid var(--black);border-radius:50%;
+        box-shadow:4px 4px 0 var(--black);
+        display:grid;place-items:center;
         transform:rotate(-2deg);
-        animation:chipMelayang 3.2s ease-in-out infinite;
       }
-      @keyframes chipMelayang{
-        0%,100%{transform:rotate(-2deg) translateY(0)}
-        50%{transform:rotate(-2deg) translateY(-4px)}
+      .logo-sentuh svg{
+        width:90%;height:90%;display:block;overflow:visible;
+        transform-origin:35% 28%;
+        animation:logoTekan 1.6s ease-in-out infinite;
+      }
+      .logo-sentuh .tangan{fill:var(--black)}
+      .logo-sentuh .riak{
+        fill:none;stroke:var(--black);stroke-width:5.5;stroke-linecap:round;
+        stroke-dasharray:78 22;
+        transform:rotate(130deg);
+        transform-box:fill-box;transform-origin:center;
+        animation:riakMekar 1.6s ease-out infinite;
+      }
+      .logo-sentuh .riak-luar{animation-delay:.18s}
+      @keyframes logoTekan{
+        0%,100%{transform:translateY(0) scale(1)}
+        35%{transform:translateY(4px) scale(.93)}
+        60%{transform:translateY(-2px) scale(1.03)}
+      }
+      @keyframes riakMekar{
+        0%{transform:rotate(130deg) scale(.8);opacity:.35}
+        30%{opacity:1}
+        65%{transform:rotate(130deg) scale(1.06);opacity:.95}
+        100%{transform:rotate(130deg) scale(1.18);opacity:.35}
       }
       .pump-foto{position:relative}
       .pump-foto .wajah-overlay{inset:auto}
@@ -435,14 +453,13 @@
       html[lang="zh-CN"] :is(h1,h2,h3,.logo,.stiker,.stat b,.donat-teks b,.lore-nomor,.ca-kotak .nilai,footer .besar){font-family:"Noto Sans SC",sans-serif;font-weight:900}
       html[lang="ar"] :is(h1,h2,h3,.logo,.stiker,.stat b,.donat-teks b,.lore-nomor,.ca-kotak .nilai,footer .besar){font-family:"Noto Sans Arabic",sans-serif;font-weight:800}
       html[lang="ru"] :is(h1,h2,h3,.logo,.stiker,.stat b,.donat-teks b,.lore-nomor,.ca-kotak .nilai,footer .besar){font-family:"Noto Sans",sans-serif;font-weight:900}
-      html[lang="ja"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.stat small,.donat-teks small){font-family:"Noto Sans JP",sans-serif}
-      html[lang="zh-CN"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.stat small,.donat-teks small){font-family:"Noto Sans SC",sans-serif}
-      html[lang="ar"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.stat small,.donat-teks small){font-family:"Noto Sans Arabic",sans-serif}
-      html[lang="ja"] .chip-sentuh,html[lang="zh-CN"] .chip-sentuh,html[lang="ar"] .chip-sentuh{font-weight:900}
+      html[lang="ja"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.stat small,.donat-teks small){font-family:"Noto Sans JP",sans-serif}
+      html[lang="zh-CN"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.stat small,.donat-teks small){font-family:"Noto Sans SC",sans-serif}
+      html[lang="ar"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.stat small,.donat-teks small){font-family:"Noto Sans Arabic",sans-serif}
       html[lang="ja"] :is(h1,h2,h3),html[lang="zh-CN"] :is(h1,h2,h3){line-height:1.15}
       html[lang="ar"] :is(h1,h2,h3){line-height:1.3}
       /* letter-spacing memutus sambungan huruf Arab */
-      html[lang="ar"] :is(.badge,.ticker span,.stat small,.donat-teks small,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.layar-head){letter-spacing:0}
+      html[lang="ar"] :is(.badge,.ticker span,.stat small,.donat-teks small,.fase .label,.ca-kotak .label-ca,.layar-head){letter-spacing:0}
 
       /* ---------- RTL (Arab) ---------- */
       [dir="rtl"] .ticker{direction:ltr}
@@ -453,7 +470,7 @@
         .ticker-track{animation:none}
         .btn,.meter i,.pump-foto img,.tombol-bahasa,.bahasa button,.panah-bahasa{transition:none}
         .bahasa{animation:none}
-        .wajah-overlay svg,.hero-foto .bingkai.goyang,.wajah .kilau,.wajah .pupil-bintang,.chip-sentuh,.stiker-atas.ganti{animation:none}
+        .wajah-overlay svg,.hero-foto .bingkai.goyang,.wajah .kilau,.wajah .pupil-bintang,.stiker-atas.ganti,.logo-sentuh svg,.logo-sentuh .riak{animation:none}
         .wajah .pupil,.wajah .alis,.wajah .mulut,.wajah .kelopak{transition:none}
       }
     </style>
@@ -543,7 +560,13 @@
                    alt="Meme STENKS: pria botak berkepala lonjong memakai jas hitam, tangan dilipat, melirik sinis ke samping di depan papan angka bursa biru dengan panah oranye besar menunjuk ke atas dan tulisan STENKS" />
               <div class="wajah-overlay" data-wajah aria-hidden="true"></div>
             </div>
-            <span class="chip-sentuh" data-i18n="chip">Sentuh wajahnya</span>
+            <span class="logo-sentuh" aria-hidden="true">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="riak riak-luar" cx="42" cy="34" r="27" pathLength="100"/>
+                <circle class="riak riak-dalam" cx="42" cy="34" r="17" pathLength="100"/>
+                <path class="tangan" d="M36 38C36 30 44 26 48 32L62 58C66 52 74 52 76 58C80 52 88 54 89 61C94 56 100 60 100 68C100 88 94 106 76 108C60 110 48 102 40 94C30 96 16 96 14 89C12 82 24 76 36 74C44 73 46 68 44 60Z"/>
+              </svg>
+            </span>
           </div>
           <span class="stiker stiker-atas" id="stikerWajah">WAJAH: DATAR ▲</span>
           <span class="stiker stiker-bawah" data-i18n-html="stikerBawah">BUKAN STONKS. <b>STENKS.</b></span>
@@ -787,7 +810,6 @@
           statJanji: 'Empty promises',
           statPanah: 'Orange arrow',
           statPercaya: 'Confidence',
-          chip: 'Touch the face',
           stikerBawah: 'NOT STONKS. <b>STENKS.</b>',
           pumpJudul: 'The chart that <span class="kuning">only goes up</span>',
           pumpSub: 'Hit the PUMP button and witness the miracle of meme economics. This chart is a toy — not a real price, not a signal, not advice. The only thing rising is the smell level.',
@@ -891,7 +913,6 @@
           statJanji: '甘い約束',
           statPanah: 'オレンジの矢印',
           statPercaya: '自信',
-          chip: '顔をタッチして',
           stikerBawah: 'ストンクスじゃない。<b>ステンクス。</b>',
           pumpJudul: '<span class="kuning">上がるだけ</span>のチャート',
           pumpSub: 'PUMPボタンを押して、ミーム経済の奇跡を見届けよう。このチャートはおもちゃだ。本物の価格でも、シグナルでも、助言でもない。上がるのは匂いのレベルだけ。',
@@ -995,7 +1016,6 @@
           statJanji: '空头承诺',
           statPanah: '橙色箭头',
           statPercaya: '自信',
-          chip: '点一下这张脸',
           stikerBawah: '不是 STONKS。<b>是 STENKS。</b>',
           pumpJudul: '<span class="kuning">只会上涨</span>的图表',
           pumpSub: '按下 PUMP 按钮，见证 meme 经济的奇迹。这张图表只是个玩具——不是真实价格，不是信号，不是建议。上涨的只有臭味等级。',
@@ -1099,7 +1119,6 @@
           statJanji: 'Пустые обещания',
           statPanah: 'Оранжевая стрелка',
           statPercaya: 'Уверенность',
-          chip: 'Коснись лица',
           stikerBawah: 'НЕ STONKS. <b>STENKS.</b>',
           pumpJudul: 'График, который <span class="kuning">только растёт</span>',
           pumpSub: 'Нажми кнопку PUMP и узри чудо мем-экономики. Этот график — игрушка: не настоящая цена, не сигнал и не совет. Растёт только уровень запаха.',
@@ -1203,7 +1222,6 @@
           statJanji: 'Lời hứa suông',
           statPanah: 'Mũi tên cam',
           statPercaya: 'Tự tin',
-          chip: 'Chạm vào mặt',
           stikerBawah: 'KHÔNG PHẢI STONKS. <b>STENKS.</b>',
           pumpJudul: 'Biểu đồ <span class="kuning">chỉ biết tăng</span>',
           pumpSub: 'Nhấn nút PUMP và chứng kiến phép màu của kinh tế meme. Biểu đồ này là đồ chơi — không phải giá thật, không phải tín hiệu, không phải lời khuyên. Thứ duy nhất tăng là mức độ mùi.',
@@ -1307,7 +1325,6 @@
           statJanji: 'وعود فارغة',
           statPanah: 'سهم برتقالي',
           statPercaya: 'ثقة',
-          chip: 'المس الوجه',
           stikerBawah: 'ليس STONKS. <b>STENKS.</b>',
           pumpJudul: 'المخطط الذي <span class="kuning">لا يعرف إلا الصعود</span>',
           pumpSub: 'اضغط زر PUMP وشاهد معجزة اقتصاد الميم. هذا المخطط لعبة — ليس سعرًا حقيقيًا، ولا إشارة، ولا نصيحة. الشيء الوحيد الذي يرتفع هو مستوى الرائحة.',
