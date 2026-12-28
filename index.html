@@ -51,7 +51,10 @@
           repeating-linear-gradient(0deg, transparent 0 71px, rgba(127,180,255,.13) 71px 72px),
           repeating-linear-gradient(90deg, transparent 0 71px, rgba(127,180,255,.13) 71px 72px);
       }
-      main,header,footer{position:relative;z-index:1}
+      main,footer{position:relative;z-index:1}
+      /* header di atas main: panel pilihan bahasa (di dalam header) harus
+         tampil di atas gambar hero, bukan tertutup olehnya */
+      header{position:relative;z-index:50}
       .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
       h1,h2,h3{font-family:"Archivo Black","Archivo","Noto Sans JP","Noto Sans SC","Noto Sans Arabic","Noto Sans",sans-serif;line-height:1.02;margin:0}
       p{line-height:1.65}
