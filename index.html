@@ -129,9 +129,17 @@
         position:absolute;font-family:"Archivo Black",sans-serif;border:3px solid var(--black);
         box-shadow:4px 4px 0 var(--black);padding:.45rem .85rem;font-size:.9rem;
       }
-      .stiker-atas{top:-1rem;right:-.4rem;background:var(--amber);color:var(--black);transform:rotate(5deg)}
+      .stiker-atas{top:-1rem;right:-.4rem;background:var(--amber);color:var(--black);transform:rotate(5deg);max-width:min(18rem,92%);text-align:center}
       .stiker-bawah{bottom:-1rem;left:-.4rem;background:var(--ink);color:var(--black);transform:rotate(-4deg)}
       .stiker-bawah b{color:#d96a00}
+      /* stiker atas memantul kecil tiap label ekspresinya berganti karena sentuhan/PUMP */
+      .stiker-atas.ganti{animation:stikerGanti .38s cubic-bezier(.34,1.56,.64,1)}
+      @keyframes stikerGanti{
+        0%{transform:rotate(5deg) scale(1)}
+        35%{transform:rotate(-2deg) scale(1.18)}
+        70%{transform:rotate(8deg) scale(1.05)}
+        100%{transform:rotate(5deg) scale(1)}
+      }
 
       /* ---------- section umum ---------- */
       section{padding:3.2rem 0}
@@ -457,7 +465,7 @@
         .ticker-track{animation:none}
         .btn,.meter i,.pump-foto img,.tombol-bahasa,.bahasa button,.panah-bahasa{transition:none}
         .bahasa{animation:none}
-        .wajah-overlay svg,.hero-foto .bingkai.goyang,.wajah .kilau,.wajah .pupil-bintang,.chip-sentuh,.chip-sentuh::before,.chip-ikon{animation:none}
+        .wajah-overlay svg,.hero-foto .bingkai.goyang,.wajah .kilau,.wajah .pupil-bintang,.chip-sentuh,.chip-sentuh::before,.chip-ikon,.stiker-atas.ganti{animation:none}
         .wajah .pupil,.wajah .alis,.wajah .mulut,.wajah .kelopak{transition:none}
       }
     </style>
@@ -541,7 +549,7 @@
             </div>
             <span class="chip-sentuh"><span data-i18n="chip">Psst… sentuh wajahnya!</span><span class="chip-ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5.5 3.5 19 12l-6.1 1.3 2.6 6-3.4 1.4-2.5-5.9L5.5 18z" fill="#fff" stroke="#05070f" stroke-width="1.8" stroke-linejoin="round"/><path d="M2.6 7.5H.8M6 4 4.9 2.2M10.2 2.8V1" stroke="#ff8a00" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span></span>
           </div>
-          <span class="stiker stiker-atas" data-i18n="stikerAtas">WAJAH: DATAR ▲</span>
+          <span class="stiker stiker-atas" id="stikerWajah">WAJAH: DATAR ▲</span>
           <span class="stiker stiker-bawah" data-i18n-html="stikerBawah">BUKAN STONKS. <b>STENKS.</b></span>
         </figure>
       </div>
@@ -782,7 +790,6 @@
           statPanah: 'Orange arrow',
           statPercaya: 'Confidence',
           chip: 'Psst… touch the face!',
-          stikerAtas: 'FACE: DEADPAN ▲',
           stikerBawah: 'NOT STONKS. <b>STENKS.</b>',
           pumpJudul: 'The chart that <span class="kuning">only goes up</span>',
           pumpSub: 'Hit the PUMP button and witness the miracle of meme economics. This chart is a toy — not a real price, not a signal, not advice. The only thing rising is the smell level.',
@@ -887,7 +894,6 @@
           statPanah: 'オレンジの矢印',
           statPercaya: '自信',
           chip: 'ねえ、顔をタッチして！',
-          stikerAtas: '顔：無表情 ▲',
           stikerBawah: 'ストンクスじゃない。<b>ステンクス。</b>',
           pumpJudul: '<span class="kuning">上がるだけ</span>のチャート',
           pumpSub: 'PUMPボタンを押して、ミーム経済の奇跡を見届けよう。このチャートはおもちゃだ。本物の価格でも、シグナルでも、助言でもない。上がるのは匂いのレベルだけ。',
@@ -992,7 +998,6 @@
           statPanah: '橙色箭头',
           statPercaya: '自信',
           chip: '嘿，点一下这张脸！',
-          stikerAtas: '表情：面无表情 ▲',
           stikerBawah: '不是 STONKS。<b>是 STENKS。</b>',
           pumpJudul: '<span class="kuning">只会上涨</span>的图表',
           pumpSub: '按下 PUMP 按钮，见证 meme 经济的奇迹。这张图表只是个玩具——不是真实价格，不是信号，不是建议。上涨的只有臭味等级。',
@@ -1097,7 +1102,6 @@
           statPanah: 'Оранжевая стрелка',
           statPercaya: 'Уверенность',
           chip: 'Эй… коснись лица!',
-          stikerAtas: 'ЛИЦО: КАМЕННОЕ ▲',
           stikerBawah: 'НЕ STONKS. <b>STENKS.</b>',
           pumpJudul: 'График, который <span class="kuning">только растёт</span>',
           pumpSub: 'Нажми кнопку PUMP и узри чудо мем-экономики. Этот график — игрушка: не настоящая цена, не сигнал и не совет. Растёт только уровень запаха.',
@@ -1202,7 +1206,6 @@
           statPanah: 'Mũi tên cam',
           statPercaya: 'Tự tin',
           chip: 'Này… chạm vào mặt đi!',
-          stikerAtas: 'MẶT: LẠNH ▲',
           stikerBawah: 'KHÔNG PHẢI STONKS. <b>STENKS.</b>',
           pumpJudul: 'Biểu đồ <span class="kuning">chỉ biết tăng</span>',
           pumpSub: 'Nhấn nút PUMP và chứng kiến phép màu của kinh tế meme. Biểu đồ này là đồ chơi — không phải giá thật, không phải tín hiệu, không phải lời khuyên. Thứ duy nhất tăng là mức độ mùi.',
@@ -1307,7 +1310,6 @@
           statPanah: 'سهم برتقالي',
           statPercaya: 'ثقة',
           chip: 'هيّا… المس الوجه!',
-          stikerAtas: 'الوجه: جامد ▲',
           stikerBawah: 'ليس STONKS. <b>STENKS.</b>',
           pumpJudul: 'المخطط الذي <span class="kuning">لا يعرف إلا الصعود</span>',
           pumpSub: 'اضغط زر PUMP وشاهد معجزة اقتصاد الميم. هذا المخطط لعبة — ليس سعرًا حقيقيًا، ولا إشارة، ولا نصيحة. الشيء الوحيد الذي يرتفع هو مستوى الرائحة.',
@@ -1654,6 +1656,31 @@
         var kunciEkspresiSampai = 0;
         var ekspresiSekarang = 'datar';
         var bingkaiWajah = document.getElementById('bingkaiWajah');
+        var stikerWajah = document.getElementById('stikerWajah');
+
+        /* label stiker atas mengikuti ekspresi yang sedang tampil, per bahasa */
+        var labelWajah = {
+          id: { datar: 'WAJAH: DATAR ▲', melirik: 'WAJAH: MELIRIK ▲', heran: 'WAJAH: HERAN ▲', senyum: 'WAJAH: SENYUM ▲', nyengir: 'WAJAH: NYENGIR ▲', kaget: 'WAJAH: KAGET ▲', cemberut: 'WAJAH: CEMBERUT ▲', bintang: 'WAJAH: BERBINAR ▲' },
+          en: { datar: 'FACE: DEADPAN ▲', melirik: 'FACE: SIDE-EYE ▲', heran: 'FACE: PUZZLED ▲', senyum: 'FACE: SMILING ▲', nyengir: 'FACE: GRINNING ▲', kaget: 'FACE: SHOCKED ▲', cemberut: 'FACE: POUTING ▲', bintang: 'FACE: STARRY-EYED ▲' },
+          ja: { datar: '顔：無表情 ▲', melirik: '顔：横目 ▲', heran: '顔：戸惑い ▲', senyum: '顔：にっこり ▲', nyengir: '顔：にやり ▲', kaget: '顔：びっくり ▲', cemberut: '顔：ふくれっ面 ▲', bintang: '顔：目がキラキラ ▲' },
+          zh: { datar: '表情：面无表情 ▲', melirik: '表情：斜眼 ▲', heran: '表情：疑惑 ▲', senyum: '表情：微笑 ▲', nyengir: '表情：咧嘴笑 ▲', kaget: '表情：震惊 ▲', cemberut: '表情：撅嘴 ▲', bintang: '表情：星星眼 ▲' },
+          ru: { datar: 'ЛИЦО: КАМЕННОЕ ▲', melirik: 'ЛИЦО: КОСИТ ГЛАЗОМ ▲', heran: 'ЛИЦО: РАСТЕРЯННОЕ ▲', senyum: 'ЛИЦО: УЛЫБАЕТСЯ ▲', nyengir: 'ЛИЦО: УХМЫЛЯЕТСЯ ▲', kaget: 'ЛИЦО: В ШОКЕ ▲', cemberut: 'ЛИЦО: ДУЕТСЯ ▲', bintang: 'ЛИЦО: ГЛАЗА-ЗВЁЗДЫ ▲' },
+          vi: { datar: 'MẶT: LẠNH ▲', melirik: 'MẶT: LIẾC NGANG ▲', heran: 'MẶT: NGƠ NGÁC ▲', senyum: 'MẶT: MỈM CƯỜI ▲', nyengir: 'MẶT: CƯỜI TOE TOÉT ▲', kaget: 'MẶT: GIẬT MÌNH ▲', cemberut: 'MẶT: PHỤNG PHỊU ▲', bintang: 'MẶT: MẮT HÌNH SAO ▲' },
+          ar: { datar: 'الوجه: جامد ▲', melirik: 'الوجه: نظرة جانبية ▲', heran: 'الوجه: محتار ▲', senyum: 'الوجه: مبتسم ▲', nyengir: 'الوجه: ابتسامة عريضة ▲', kaget: 'الوجه: مصدوم ▲', cemberut: 'الوجه: عابس ▲', bintang: 'الوجه: عيناه نجمتان ▲' }
+        };
+
+        function perbaruiStikerWajah(pop) {
+          if (!stikerWajah) return;
+          var lang = (window.STENKS_I18N && window.STENKS_I18N.lang) || 'id';
+          var kamus = labelWajah[lang] || labelWajah.id;
+          var teks = kamus[ekspresiSekarang] || labelWajah.id[ekspresiSekarang] || labelWajah.id.datar;
+          if (stikerWajah.textContent !== teks) stikerWajah.textContent = teks;
+          if (pop && !gerakKurangi) {
+            stikerWajah.classList.remove('ganti');
+            void stikerWajah.offsetWidth;
+            stikerWajah.classList.add('ganti');
+          }
+        }
 
         function svgWajah(n) {
           return '' +
@@ -1746,9 +1773,10 @@
         window.addEventListener('resize', selaraskanOverlay);
         selaraskanOverlay();
 
-        function setEkspresi(nama) {
+        function setEkspresi(nama, pop) {
           ekspresiSekarang = nama;
           semuaWajah.forEach(function (s) { s.setAttribute('data-ekspresi', nama); });
+          perbaruiStikerWajah(pop);
           if (nama === 'melirik') gerakkanPupil(13, 5);
           else if (nama === 'heran' || nama === 'kaget' || nama === 'bintang') gerakkanPupil(4, -6);
           else if (nama === 'cemberut') gerakkanPupil(-8, 6);
@@ -1769,7 +1797,7 @@
           else if (pumps >= 12) nama = 'nyengir';
           else if (pumps >= 7) nama = 'kaget';
           else if (pumps >= 3) nama = 'nyengir';
-          setEkspresi(nama);
+          setEkspresi(nama, true);
           kunciEkspresiSampai = Date.now() + 2800;
           if (bingkaiWajah && !gerakKurangi) {
             bingkaiWajah.classList.remove('goyang');
@@ -1781,9 +1809,12 @@
         /* sentuh wajah = ganti ekspresi acak */
         var daftarSentuh = ['melirik', 'heran', 'senyum', 'nyengir', 'kaget', 'cemberut', 'datar'];
         function sentuhWajah() {
-          var pilihan = daftarSentuh[Math.floor(Math.random() * daftarSentuh.length)];
-          if (pilihan === ekspresiSekarang) pilihan = 'nyengir';
-          setEkspresi(pilihan);
+          /* selalu ganti ke ekspresi lain, biar label stikernya ikut berubah */
+          var pilihan = ekspresiSekarang;
+          while (pilihan === ekspresiSekarang) {
+            pilihan = daftarSentuh[Math.floor(Math.random() * daftarSentuh.length)];
+          }
+          setEkspresi(pilihan, true);
           kunciEkspresiSampai = Date.now() + 3000;
           if (bingkaiWajah && !gerakKurangi) {
             bingkaiWajah.classList.remove('goyang');
@@ -1855,6 +1886,9 @@
             gerakkanPupil(Math.round(dx), Math.round(dy));
           }, { passive: true });
         }
+
+        /* ganti bahasa = label stiker diterjemahkan mengikuti ekspresi saat ini */
+        document.addEventListener('stenks:bahasa', function () { perbaruiStikerWajah(false); });
 
         setEkspresi('datar');
       })();
