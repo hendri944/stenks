@@ -9,7 +9,7 @@
     <title>$STENKS — Bukan Stonks, Ini Stenks</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&family=Noto+Sans:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;700;800&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -35,7 +35,7 @@
       body{
         margin:0;
         color:var(--ink);
-        font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-family:"Archivo","Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
         background:
           radial-gradient(900px 520px at 85% -5%, rgba(255,138,0,.22), transparent 60%),
           radial-gradient(1000px 700px at -10% 30%, rgba(13,80,255,.55), transparent 60%),
@@ -51,7 +51,7 @@
       }
       main,header,footer{position:relative;z-index:1}
       .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-      h1,h2,h3{font-family:"Archivo Black","Archivo",sans-serif;line-height:1.02;margin:0}
+      h1,h2,h3{font-family:"Archivo Black","Archivo","Noto Sans JP","Noto Sans SC","Noto Sans Arabic","Noto Sans",sans-serif;line-height:1.02;margin:0}
       p{line-height:1.65}
       a{color:var(--cyan)}
       ::selection{background:var(--orange);color:var(--black)}
@@ -91,16 +91,19 @@
       .hero h1{font-size:clamp(3.2rem,10vw,6.2rem);margin:1.1rem 0 .4rem;text-shadow:6px 6px 0 rgba(0,0,0,.45)}
       .hero h1 .dolar{color:var(--amber)}
       .hero h1 .garis{
+        display:inline-block;line-height:1.02;
         background:linear-gradient(transparent 62%, var(--orange) 62%, var(--orange) 92%, transparent 92%);
         padding:0 .08em;
       }
+      /* nama token selalu LTR, termasuk saat halaman RTL (Arab) */
+      .logo,.hero h1{direction:ltr;unicode-bidi:isolate}
       .tagline{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;margin:.2rem 0 .8rem}
       .tagline em{color:var(--amber);font-style:normal}
       .hero .desc{color:var(--muted);font-size:1.05rem;max-width:34rem;margin:0 0 1.6rem}
       .cta-row{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:1.8rem}
       .btn{
         display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;text-decoration:none;
-        font-family:"Archivo",sans-serif;font-weight:800;font-size:1rem;
+        font-family:inherit;font-weight:800;font-size:1rem;
         padding:.85rem 1.5rem;border:3px solid var(--black);box-shadow:5px 5px 0 var(--black);
         transition:transform .08s ease, box-shadow .08s ease;
       }
@@ -347,6 +350,41 @@
       .wajah[data-ekspresi="kaget"] .mata-putih{transform:scale(1.12);transform-origin:center;transform-box:fill-box}
       .wajah .mata-putih{transition:transform .22s ease}
 
+      /* ---------- pemilih bahasa ---------- */
+      .bahasa{display:flex;gap:.4rem;flex-wrap:wrap;padding:.7rem 0 .2rem}
+      .bahasa button{
+        flex:1 1 6.5rem;cursor:pointer;
+        font-family:"IBM Plex Mono","Noto Sans JP","Noto Sans SC","Noto Sans Arabic",monospace;
+        font-weight:700;font-size:.85rem;color:var(--ink);
+        background:rgba(8,32,140,.65);border:2px solid var(--line);padding:.55rem .6rem;
+      }
+      .bahasa button:hover{border-color:var(--amber)}
+      .bahasa button.aktif{
+        background:var(--orange);color:var(--black);border-color:var(--black);
+        box-shadow:3px 3px 0 var(--black);
+      }
+
+      /* ---------- font per bahasa ---------- */
+      html[lang="ja"] body{font-family:"Noto Sans JP","Archivo",sans-serif}
+      html[lang="zh-CN"] body{font-family:"Noto Sans SC","Archivo",sans-serif}
+      html[lang="ar"] body{font-family:"Noto Sans Arabic","Archivo",sans-serif}
+      html[lang="ru"] body{font-family:"Noto Sans","Archivo",sans-serif}
+      html[lang="ja"] :is(h1,h2,h3,.logo,.stiker,.stat b,.donat-teks b,.lore-nomor,.ca-kotak .nilai,footer .besar){font-family:"Noto Sans JP",sans-serif;font-weight:900}
+      html[lang="zh-CN"] :is(h1,h2,h3,.logo,.stiker,.stat b,.donat-teks b,.lore-nomor,.ca-kotak .nilai,footer .besar){font-family:"Noto Sans SC",sans-serif;font-weight:900}
+      html[lang="ar"] :is(h1,h2,h3,.logo,.stiker,.stat b,.donat-teks b,.lore-nomor,.ca-kotak .nilai,footer .besar){font-family:"Noto Sans Arabic",sans-serif;font-weight:800}
+      html[lang="ru"] :is(h1,h2,h3,.logo,.stiker,.stat b,.donat-teks b,.lore-nomor,.ca-kotak .nilai,footer .besar){font-family:"Noto Sans",sans-serif;font-weight:900}
+      html[lang="ja"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.stat small,.donat-teks small){font-family:"Noto Sans JP",sans-serif}
+      html[lang="zh-CN"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.stat small,.donat-teks small){font-family:"Noto Sans SC",sans-serif}
+      html[lang="ar"] :is(.ticker span,.badge,.layar-head,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.stat small,.donat-teks small){font-family:"Noto Sans Arabic",sans-serif}
+      html[lang="ja"] :is(h1,h2,h3),html[lang="zh-CN"] :is(h1,h2,h3){line-height:1.15}
+      html[lang="ar"] :is(h1,h2,h3){line-height:1.3}
+      /* letter-spacing memutus sambungan huruf Arab */
+      html[lang="ar"] :is(.badge,.ticker span,.stat small,.donat-teks small,.fase .label,.ca-kotak .label-ca,.chip-sentuh,.layar-head){letter-spacing:0}
+
+      /* ---------- RTL (Arab) ---------- */
+      [dir="rtl"] .ticker{direction:ltr}
+      [dir="rtl"] .legenda .persen{margin-left:0;margin-right:auto}
+
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
         .ticker-track{animation:none}
@@ -359,16 +397,16 @@
   <body>
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track" id="tickerTrack">
-        <span><b>$STENKS</b> <span class="naik">▲▲▲</span> BAUNYA NAIK</span>
-        <span>STONKS? <b>LEWAT.</b></span>
-        <span>WAJAH DATAR <span class="naik">▲</span> PANAH ORANYE <span class="naik">▲</span></span>
+        <span data-i18n-html="ticker1"><b>$STENKS</b> <span class="naik">▲▲▲</span> BAUNYA NAIK</span>
+        <span data-i18n-html="ticker2">STONKS? <b>LEWAT.</b></span>
+        <span data-i18n-html="ticker3">WAJAH DATAR <span class="naik">▲</span> PANAH ORANYE <span class="naik">▲</span></span>
         <span><b>1.560</b> · <b>1.286</b> · <b>2.344</b> · <b>0.1204</b></span>
-        <span>TANGAN DILIPAT, <b>TIDAK PANIK</b></span>
-        <span><b>$STENKS</b> <span class="naik">▲▲▲</span> BAUNYA NAIK</span>
-        <span>STONKS? <b>LEWAT.</b></span>
-        <span>WAJAH DATAR <span class="naik">▲</span> PANAH ORANYE <span class="naik">▲</span></span>
+        <span data-i18n-html="ticker5">TANGAN DILIPAT, <b>TIDAK PANIK</b></span>
+        <span data-i18n-html="ticker1"><b>$STENKS</b> <span class="naik">▲▲▲</span> BAUNYA NAIK</span>
+        <span data-i18n-html="ticker2">STONKS? <b>LEWAT.</b></span>
+        <span data-i18n-html="ticker3">WAJAH DATAR <span class="naik">▲</span> PANAH ORANYE <span class="naik">▲</span></span>
         <span><b>1.560</b> · <b>1.286</b> · <b>2.344</b> · <b>0.1204</b></span>
-        <span>TANGAN DILIPAT, <b>TIDAK PANIK</b></span>
+        <span data-i18n-html="ticker5">TANGAN DILIPAT, <b>TIDAK PANIK</b></span>
       </div>
     </div>
 
@@ -376,36 +414,45 @@
       <nav aria-label="Navigasi halaman">
         <a class="logo" href="#atas">$STENKS ▲</a>
         <div class="nav-links">
-          <a href="#pump">Grafik Pump</a>
-          <a href="#lore">Kenapa Stenks?</a>
-          <a href="#tokenomics">Tokenomics</a>
-          <a href="#roadmap">Roadmap</a>
-          <a href="#faq">FAQ</a>
+          <a href="#pump" data-i18n="navPump">Grafik Pump</a>
+          <a href="#lore" data-i18n="navLore">Kenapa Stenks?</a>
+          <a href="#tokenomics" data-i18n="navToko">Tokenomics</a>
+          <a href="#roadmap" data-i18n="navRoad">Roadmap</a>
+          <a href="#faq" data-i18n="navFaq">FAQ</a>
         </div>
       </nav>
+      <div class="bahasa" id="pilihBahasa" role="group" aria-label="Pilih bahasa">
+        <button type="button" data-lang="id" class="aktif" aria-pressed="true">Indonesia</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-lang="ru" aria-pressed="false">Русский</button>
+        <button type="button" data-lang="vi" aria-pressed="false">Tiếng Việt</button>
+        <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+      </div>
     </header>
 
     <main class="wrap" id="atas">
       <!-- HERO -->
       <div class="hero">
         <div>
-          <span class="badge">TOKEN MEME · WAJAH DATAR · PANAH ORANYE</span>
+          <span class="badge" data-i18n="badge">TOKEN MEME · WAJAH DATAR · PANAH ORANYE</span>
           <h1><span class="dolar">$</span><span class="garis">STENKS</span></h1>
-          <p class="tagline">Bukan stonks. <em>Ini stenks.</em></p>
-          <p class="desc">
+          <p class="tagline" data-i18n-html="tagline">Bukan stonks. <em>Ini stenks.</em></p>
+          <p class="desc" data-i18n="desc">
             Semua orang sibuk mengejar stonks. Kami memilih jalan yang lebih jujur:
             salah ketik yang naik kelas jadi identitas. Satu wajah datar, tangan dilipat,
             dan satu panah oranye yang tidak pernah menunjuk ke bawah — setidaknya di gambar ini.
           </p>
           <div class="cta-row">
-            <a class="btn btn-oranye" href="#pump">▲ Main Grafik Pump</a>
-            <a class="btn btn-garis" href="#lore">Baca Lore-nya</a>
+            <a class="btn btn-oranye" href="#pump" data-i18n="ctaPump">▲ Main Grafik Pump</a>
+            <a class="btn btn-garis" href="#lore" data-i18n="ctaLore">Baca Lore-nya</a>
           </div>
           <div class="stat-row">
-            <div class="stat"><b>100%</b><small>Meme</small></div>
-            <div class="stat"><b>0%</b><small>Janji manis</small></div>
-            <div class="stat"><b>1</b><small>Panah oranye</small></div>
-            <div class="stat"><b>∞</b><small>Percaya diri</small></div>
+            <div class="stat"><b>100%</b><small data-i18n="statMeme">Meme</small></div>
+            <div class="stat"><b>0%</b><small data-i18n="statJanji">Janji manis</small></div>
+            <div class="stat"><b>1</b><small data-i18n="statPanah">Panah oranye</small></div>
+            <div class="stat"><b>∞</b><small data-i18n="statPercaya">Percaya diri</small></div>
           </div>
         </div>
         <figure class="hero-foto" style="margin:0">
@@ -416,17 +463,17 @@
                    alt="Meme STENKS: pria botak berkepala lonjong memakai jas hitam, tangan dilipat, melirik sinis ke samping di depan papan angka bursa biru dengan panah oranye besar menunjuk ke atas dan tulisan STENKS" />
               <div class="wajah-overlay" data-wajah aria-hidden="true"></div>
             </div>
-            <span class="chip-sentuh">Sentuh wajahnya ▲</span>
+            <span class="chip-sentuh" data-i18n="chip">Sentuh wajahnya ▲</span>
           </div>
-          <span class="stiker stiker-atas">WAJAH: DATAR ▲</span>
-          <span class="stiker stiker-bawah">BUKAN STONKS. <b>STENKS.</b></span>
+          <span class="stiker stiker-atas" data-i18n="stikerAtas">WAJAH: DATAR ▲</span>
+          <span class="stiker stiker-bawah" data-i18n-html="stikerBawah">BUKAN STONKS. <b>STENKS.</b></span>
         </figure>
       </div>
 
       <!-- PUMP INTERAKTIF -->
       <section id="pump" aria-labelledby="judulPump">
-        <h2 class="judul-sec" id="judulPump">Grafik yang <span class="kuning">cuma bisa naik</span></h2>
-        <p class="sub-sec">
+        <h2 class="judul-sec" id="judulPump" data-i18n-html="pumpJudul">Grafik yang <span class="kuning">cuma bisa naik</span></h2>
+        <p class="sub-sec" data-i18n="pumpSub">
           Tekan tombol PUMP dan saksikan keajaiban ekonomi meme. Grafik ini mainan —
           bukan harga asli, bukan sinyal, bukan nasihat. Yang naik cuma level baunya.
         </p>
@@ -434,9 +481,9 @@
           <div class="pump-grid">
             <div class="layar">
               <div class="layar-head">
-                <span>STENKS / SEMANGAT</span>
-                <span>PUMP KE-<b id="hitungPump">0</b></span>
-                <span>STATUS: <b id="statusLayar">DATAR</b></span>
+                <span data-i18n="layarPair">STENKS / SEMANGAT</span>
+                <span><span data-i18n="layarPump">PUMP KE-</span><b id="hitungPump">0</b></span>
+                <span><span data-i18n="layarStatus">STATUS:</span> <b id="statusLayar">DATAR</b></span>
               </div>
               <canvas id="grafik" role="img" aria-label="Grafik mainan $STENKS yang naik setiap tombol PUMP ditekan"></canvas>
             </div>
@@ -446,30 +493,30 @@
                 <div class="wajah-overlay" data-wajah data-cover aria-hidden="true"></div>
               </div>
               <div>
-                <div class="meter-label"><span>Level bau $STENKS</span><output id="levelBau">4%</output></div>
+                <div class="meter-label"><span data-i18n="meterLabel">Level bau $STENKS</span><output id="levelBau">4%</output></div>
                 <div class="meter" aria-hidden="true"><i id="meterIsi"></i></div>
               </div>
               <p id="statusPump" aria-live="polite"><b>Masih datar.</b> Wajahnya belum bergerak. Tekan PUMP untuk memulai kekacauan.</p>
               <div class="pump-btn-row">
                 <button class="btn btn-oranye btn-pump" id="tombolPump" type="button">▲ PUMP!</button>
-                <button class="btn btn-garis" id="tombolReset" type="button">Reset</button>
+                <button class="btn btn-garis" id="tombolReset" type="button" data-i18n="btnReset">Reset</button>
               </div>
             </div>
           </div>
-          <p class="catatan">Catatan jujur: grafik di atas simulasi bercanda di browser kamu. Harga token asli — kalau sudah rilis — cek di sumber resmi proyek, bukan di sini.</p>
+          <p class="catatan" data-i18n="catatan">Catatan jujur: grafik di atas simulasi bercanda di browser kamu. Harga token asli — kalau sudah rilis — cek di sumber resmi proyek, bukan di sini.</p>
         </div>
       </section>
 
       <!-- LORE -->
       <section id="lore" aria-labelledby="judulLore">
-        <h2 class="judul-sec" id="judulLore">Kenapa <span class="kuning">stenks</span>, bukan stonks?</h2>
-        <p class="sub-sec">Karena semua token bagus lahir dari satu kesalahan kecil yang dipertahankan dengan sangat percaya diri.</p>
+        <h2 class="judul-sec" id="judulLore" data-i18n-html="loreJudul">Kenapa <span class="kuning">stenks</span>, bukan stonks?</h2>
+        <p class="sub-sec" data-i18n="loreSub">Karena semua token bagus lahir dari satu kesalahan kecil yang dipertahankan dengan sangat percaya diri.</p>
 
         <div class="lore-baris">
           <div class="lore-nomor">01</div>
           <div>
-            <h3>Salah ketik yang jadi identitas</h3>
-            <p>Stonks sudah dipakai semua orang. Stenks adalah versi yang berani tampil beda:
+            <h3 data-i18n="lore1Judul">Salah ketik yang jadi identitas</h3>
+            <p data-i18n="lore1P">Stonks sudah dipakai semua orang. Stenks adalah versi yang berani tampil beda:
             satu huruf meleset, tapi auranya naik tiga tingkat. Di dunia meme, yang diingat
             bukan yang paling benar — tapi yang paling berani salah dengan gaya.</p>
           </div>
@@ -477,8 +524,8 @@
         <div class="lore-baris">
           <div class="lore-nomor">02</div>
           <div>
-            <h3>Wajah datar, mental baja</h3>
-            <p>Lihat ekspresinya: tidak senyum, tidak panik, tangan dilipat rapat. Ini wajah orang
+            <h3 data-i18n="lore2Judul">Wajah datar, mental baja</h3>
+            <p data-i18n="lore2P">Lihat ekspresinya: tidak senyum, tidak panik, tangan dilipat rapat. Ini wajah orang
             yang sudah melihat grafik naik-turun seribu kali dan tetap bilang, “santai, ini stenks.”
             Maskot resmi sikap anti-FOMO, anti-panik, anti-drama.</p>
           </div>
@@ -486,8 +533,8 @@
         <div class="lore-baris">
           <div class="lore-nomor">03</div>
           <div>
-            <h3>Satu panah, satu arah</h3>
-            <p>Panah oranye itu bukan sekadar dekorasi — itu filosofi. Di gambar ini panahnya
+            <h3 data-i18n="lore3Judul">Satu panah, satu arah</h3>
+            <p data-i18n="lore3P">Panah oranye itu bukan sekadar dekorasi — itu filosofi. Di gambar ini panahnya
             selalu ke kanan atas. Di dunia nyata? Tidak ada yang bisa janji. Makanya $STENKS
             tidak menjual janji, cuma menjual meme yang jujur soal dirinya sendiri.</p>
           </div>
@@ -496,35 +543,35 @@
 
       <!-- TOKENOMICS -->
       <section id="tokenomics" aria-labelledby="judulToko">
-        <h2 class="judul-sec" id="judulToko">Tokenomics <span class="kuning">(konsep)</span></h2>
-        <p class="sub-sec">
+        <h2 class="judul-sec" id="judulToko" data-i18n-html="tokoJudul">Tokenomics <span class="kuning">(konsep)</span></h2>
+        <p class="sub-sec" data-i18n="tokoSub">
           Rancangan pembagian awal $STENKS. Angka final mengikuti pengumuman resmi saat rilis —
           kalau nanti berubah, yang berlaku pengumuman resminya, bukan halaman ini.
         </p>
         <div class="panel">
           <div class="toko-grid">
             <div class="donat" role="img" aria-label="Diagram donat tokenomics konsep: likuiditas 40 persen, komunitas 30 persen, meme dan marketing 20 persen, tim 10 persen">
-              <div class="donat-teks"><b>1 Miliar</b><small>Total supply konsep</small></div>
+              <div class="donat-teks"><b data-i18n="donatB">1 Miliar</b><small data-i18n="donatSmall">Total supply konsep</small></div>
             </div>
             <ul class="legenda">
               <li>
                 <span class="titik" style="background:var(--orange)"></span>
-                <span>Likuiditas<small>Biar panahnya punya jalan untuk bergerak</small></span>
+                <span data-i18n-html="leg1">Likuiditas<small>Biar panahnya punya jalan untuk bergerak</small></span>
                 <span class="persen">40%</span>
               </li>
               <li>
                 <span class="titik" style="background:var(--cyan)"></span>
-                <span>Komunitas<small>Untuk para pemegang wajah datar setia</small></span>
+                <span data-i18n-html="leg2">Komunitas<small>Untuk para pemegang wajah datar setia</small></span>
                 <span class="persen">30%</span>
               </li>
               <li>
                 <span class="titik" style="background:var(--ink)"></span>
-                <span>Meme &amp; marketing<small>Bahan bakar stiker, gif, dan kekacauan sehat</small></span>
+                <span data-i18n-html="leg3">Meme &amp; marketing<small>Bahan bakar stiker, gif, dan kekacauan sehat</small></span>
                 <span class="persen">20%</span>
               </li>
               <li>
                 <span class="titik" style="background:#12307f"></span>
-                <span>Tim<small>Bagian terkecil — wajah tetap datar</small></span>
+                <span data-i18n-html="leg4">Tim<small>Bagian terkecil — wajah tetap datar</small></span>
                 <span class="persen">10%</span>
               </li>
             </ul>
@@ -534,48 +581,48 @@
 
       <!-- ROADMAP -->
       <section id="roadmap" aria-labelledby="judulRoad">
-        <h2 class="judul-sec" id="judulRoad">Roadmap <span class="kuning">bau-bauan</span></h2>
-        <p class="sub-sec">Empat fase, tanpa tanggal muluk-muluk. Yang penting baunya makin tercium.</p>
+        <h2 class="judul-sec" id="judulRoad" data-i18n-html="roadJudul">Roadmap <span class="kuning">bau-bauan</span></h2>
+        <p class="sub-sec" data-i18n="roadSub">Empat fase, tanpa tanggal muluk-muluk. Yang penting baunya makin tercium.</p>
         <div class="roadmap">
           <article class="fase selesai">
-            <span class="label">FASE 1 · BERJALAN</span>
-            <h3>Bau Tercium</h3>
-            <p>Meme lahir, nama $STENKS dikunci, website ini berdiri. Wajah datar resmi diperkenalkan ke dunia.</p>
+            <span class="label" data-i18n="fase1Label">FASE 1 · BERJALAN</span>
+            <h3 data-i18n="fase1Judul">Bau Tercium</h3>
+            <p data-i18n="fase1P">Meme lahir, nama $STENKS dikunci, website ini berdiri. Wajah datar resmi diperkenalkan ke dunia.</p>
           </article>
           <article class="fase">
-            <span class="label">FASE 2</span>
-            <h3>Komunitas Dilipat</h3>
-            <p>Kumpulkan para stenker: stiker, meme balasan, dan ritual melipat tangan setiap grafik bergerak.</p>
+            <span class="label" data-i18n="fase2Label">FASE 2</span>
+            <h3 data-i18n="fase2Judul">Komunitas Dilipat</h3>
+            <p data-i18n="fase2P">Kumpulkan para stenker: stiker, meme balasan, dan ritual melipat tangan setiap grafik bergerak.</p>
           </article>
           <article class="fase">
-            <span class="label">FASE 3</span>
-            <h3>Panah Bergerak</h3>
-            <p>Rilis resmi token beserta alamat kontrak yang diumumkan lewat kanal resmi. Bukan lewat komentar acak.</p>
+            <span class="label" data-i18n="fase3Label">FASE 3</span>
+            <h3 data-i18n="fase3Judul">Panah Bergerak</h3>
+            <p data-i18n="fase3P">Rilis resmi token beserta alamat kontrak yang diumumkan lewat kanal resmi. Bukan lewat komentar acak.</p>
           </article>
           <article class="fase">
-            <span class="label">FASE 4</span>
-            <h3>Stenks Mendunia</h3>
-            <p>Orang berhenti mengoreksi ejaannya. “Stenks” masuk kamus meme. Wajahnya tetap datar.</p>
+            <span class="label" data-i18n="fase4Label">FASE 4</span>
+            <h3 data-i18n="fase4Judul">Stenks Mendunia</h3>
+            <p data-i18n="fase4P">Orang berhenti mengoreksi ejaannya. “Stenks” masuk kamus meme. Wajahnya tetap datar.</p>
           </article>
         </div>
       </section>
 
       <!-- CARA AMAN -->
       <section id="aman" aria-labelledby="judulAman">
-        <h2 class="judul-sec" id="judulAman">Sebelum ikut <span class="kuning">stenks</span></h2>
-        <p class="sub-sec">Meme boleh bercanda, keamanan jangan. Tiga langkah ini berlaku untuk token apa pun.</p>
+        <h2 class="judul-sec" id="judulAman" data-i18n-html="amanJudul">Sebelum ikut <span class="kuning">stenks</span></h2>
+        <p class="sub-sec" data-i18n="amanSub">Meme boleh bercanda, keamanan jangan. Tiga langkah ini berlaku untuk token apa pun.</p>
         <div class="aman-grid">
           <ol class="langkah">
-            <li><div><b>Cek alamat kontrak dari sumber resmi</b><span>Jangan pernah percaya CA yang ditempel di kolom komentar, DM, atau grup acak. Penipu suka meniru nama token meme.</span></div></li>
-            <li><div><b>Pakai uang yang siap hilang</b><span>Token meme itu hiburan berisiko tinggi. Anggap seperti beli tiket konser: seru, tapi jangan pakai uang dapur.</span></div></li>
-            <li><div><b>DYOR, lalu lipat tangan</b><span>Baca, verifikasi, baru putuskan sendiri. Tidak ada yang bisa menjanjikan panah selalu ke atas.</span></div></li>
+            <li><div><b data-i18n="langkah1B">Cek alamat kontrak dari sumber resmi</b><span data-i18n="langkah1P">Jangan pernah percaya CA yang ditempel di kolom komentar, DM, atau grup acak. Penipu suka meniru nama token meme.</span></div></li>
+            <li><div><b data-i18n="langkah2B">Pakai uang yang siap hilang</b><span data-i18n="langkah2P">Token meme itu hiburan berisiko tinggi. Anggap seperti beli tiket konser: seru, tapi jangan pakai uang dapur.</span></div></li>
+            <li><div><b data-i18n="langkah3B">DYOR, lalu lipat tangan</b><span data-i18n="langkah3P">Baca, verifikasi, baru putuskan sendiri. Tidak ada yang bisa menjanjikan panah selalu ke atas.</span></div></li>
           </ol>
           <div class="ca-kotak">
-            <span class="label-ca">ALAMAT KONTRAK (CA) RESMI</span>
-            <p class="nilai">Belum ditampilkan</p>
-            <p>CA resmi $STENKS akan dipasang di kotak ini setelah rilis. Selama kotak ini masih
+            <span class="label-ca" data-i18n="caLabel">ALAMAT KONTRAK (CA) RESMI</span>
+            <p class="nilai" data-i18n="caNilai">Belum ditampilkan</p>
+            <p data-i18n-html="caP">CA resmi $STENKS akan dipasang di kotak ini setelah rilis. Selama kotak ini masih
             kosong, anggap semua CA $STENKS yang beredar di luar sana <b>bukan</b> dari sini.</p>
-            <button class="btn btn-oranye" id="tombolSalin" type="button">Salin ticker $STENKS</button>
+            <button class="btn btn-oranye" id="tombolSalin" type="button" data-i18n="btnSalin">Salin ticker $STENKS</button>
             <p id="umpanSalin" aria-live="polite"></p>
           </div>
         </div>
@@ -583,32 +630,32 @@
 
       <!-- FAQ -->
       <section id="faq" class="faq" aria-labelledby="judulFaq">
-        <h2 class="judul-sec" id="judulFaq">Sering <span class="kuning">ditanyakan</span></h2>
-        <p class="sub-sec">Jawaban singkat, sejujur wajah maskotnya.</p>
+        <h2 class="judul-sec" id="judulFaq" data-i18n-html="faqJudul">Sering <span class="kuning">ditanyakan</span></h2>
+        <p class="sub-sec" data-i18n="faqSub">Jawaban singkat, sejujur wajah maskotnya.</p>
 
         <details>
-          <summary>Apa itu $STENKS?</summary>
-          <div class="jawab"><p>Token meme bertema parodi “stonks”: pria berjas berwajah datar, tangan dilipat,
+          <summary data-i18n="faq1Q">Apa itu $STENKS?</summary>
+          <div class="jawab"><p data-i18n="faq1P">Token meme bertema parodi “stonks”: pria berjas berwajah datar, tangan dilipat,
           panah oranye menunjuk ke atas, dan ejaan yang sengaja meleset satu huruf. Nilai utamanya hiburan dan komunitas.</p></div>
         </details>
         <details>
-          <summary>Apakah $STENKS punya utilitas?</summary>
-          <div class="jawab"><p>Utilitas resminya: membuat orang tersenyum dan melipat tangan dengan percaya diri.
+          <summary data-i18n="faq2Q">Apakah $STENKS punya utilitas?</summary>
+          <div class="jawab"><p data-i18n="faq2P">Utilitas resminya: membuat orang tersenyum dan melipat tangan dengan percaya diri.
           Di luar itu, jangan berharap janji teknologi revolusioner — halaman ini tidak akan mengarangnya.</p></div>
         </details>
         <details>
-          <summary>Grafik pump di atas itu harga asli?</summary>
-          <div class="jawab"><p>Bukan. Itu mainan interaktif di browser kamu: setiap klik menaikkan garisnya.
+          <summary data-i18n="faq3Q">Grafik pump di atas itu harga asli?</summary>
+          <div class="jawab"><p data-i18n="faq3P">Bukan. Itu mainan interaktif di browser kamu: setiap klik menaikkan garisnya.
           Harga asli hanya bisa dicek di pasar resmi setelah token rilis, dan geraknya tidak akan semulus itu.</p></div>
         </details>
         <details>
-          <summary>Di mana alamat kontrak resminya?</summary>
-          <div class="jawab"><p>Belum ditampilkan di halaman ini. Setelah rilis, CA resmi dipasang di kotak
+          <summary data-i18n="faq4Q">Di mana alamat kontrak resminya?</summary>
+          <div class="jawab"><p data-i18n="faq4P">Belum ditampilkan di halaman ini. Setelah rilis, CA resmi dipasang di kotak
           “Alamat Kontrak” di atas. CA dari sumber lain — komentar, DM, grup — anggap palsu sampai terbukti sebaliknya.</p></div>
         </details>
         <details>
-          <summary>Apakah ini saran finansial?</summary>
-          <div class="jawab"><p>Sama sekali bukan. Ini halaman meme. Keputusan beli atau tidak sepenuhnya milikmu,
+          <summary data-i18n="faq5Q">Apakah ini saran finansial?</summary>
+          <div class="jawab"><p data-i18n="faq5P">Sama sekali bukan. Ini halaman meme. Keputusan beli atau tidak sepenuhnya milikmu,
           risikonya juga. Lakukan riset sendiri (DYOR) dan jangan pakai uang yang kamu butuhkan.</p></div>
         </details>
       </section>
@@ -616,8 +663,8 @@
 
     <footer>
       <div class="wrap">
-        <p class="besar" style="margin:0 0 .6rem">$STENKS <span>▲</span> wajah datar, panah naik.</p>
-        <p style="margin:0">
+        <p class="besar" style="margin:0 0 .6rem" data-i18n-html="footerBesar">$STENKS <span>▲</span> wajah datar, panah naik.</p>
+        <p style="margin:0" data-i18n="footerP">
           $STENKS adalah proyek meme/parodi. Konten halaman ini untuk hiburan, bukan saran finansial,
           bukan ajakan membeli, dan bukan janji keuntungan. Token meme berisiko tinggi dan bisa kehilangan
           seluruh nilainya. Selalu verifikasi alamat kontrak dari sumber resmi dan lakukan risetmu sendiri.
@@ -625,6 +672,713 @@
       </div>
     </footer>
 
+    <script>
+      /* ================= MULTI BAHASA =================
+         Indonesia = teks asli halaman (diambil dari DOM).
+         Bahasa lain dari kamus di bawah ini. */
+      (function () {
+        var T = {
+        en: {
+          _title: '$STENKS — Not Stonks, This Is Stenks',
+          _desc: '$STENKS — a deadpan-faced meme token with an orange arrow. Not stonks, this is stenks.',
+          _alt: 'STENKS meme: a bald man with an elongated head in a black suit, arms crossed, side-eyeing in front of a blue stock board with a big orange arrow pointing up and the word STENKS',
+          _bingkai: 'Touch to change the STENKS character’s facial expression',
+          _canvas: 'Toy $STENKS chart that rises every time the PUMP button is pressed',
+          _donat: 'Concept tokenomics donut chart: liquidity 40 percent, community 30 percent, meme and marketing 20 percent, team 10 percent',
+          _nav: 'Page navigation',
+          _bahasa: 'Choose language',
+          ticker1: '<b>$STENKS</b> <span class="naik">▲▲▲</span> THE SMELL IS RISING',
+          ticker2: 'STONKS? <b>OLD NEWS.</b>',
+          ticker3: 'DEADPAN FACE <span class="naik">▲</span> ORANGE ARROW <span class="naik">▲</span>',
+          ticker5: 'ARMS CROSSED, <b>NO PANIC</b>',
+          navPump: 'Pump Chart',
+          navLore: 'Why Stenks?',
+          navToko: 'Tokenomics',
+          navRoad: 'Roadmap',
+          navFaq: 'FAQ',
+          badge: 'MEME TOKEN · DEADPAN FACE · ORANGE ARROW',
+          tagline: 'Not stonks. <em>This is stenks.</em>',
+          desc: 'Everyone else is busy chasing stonks. We chose the more honest path: a typo promoted into an identity. One deadpan face, arms crossed, and one orange arrow that never points down — at least not in this picture.',
+          ctaPump: '▲ Play the Pump Chart',
+          ctaLore: 'Read the Lore',
+          statMeme: 'Meme',
+          statJanji: 'Empty promises',
+          statPanah: 'Orange arrow',
+          statPercaya: 'Confidence',
+          chip: 'Touch the face ▲',
+          stikerAtas: 'FACE: DEADPAN ▲',
+          stikerBawah: 'NOT STONKS. <b>STENKS.</b>',
+          pumpJudul: 'The chart that <span class="kuning">only goes up</span>',
+          pumpSub: 'Hit the PUMP button and witness the miracle of meme economics. This chart is a toy — not a real price, not a signal, not advice. The only thing rising is the smell level.',
+          layarPair: 'STENKS / HYPE',
+          layarPump: 'PUMP #',
+          layarStatus: 'STATUS:',
+          meterLabel: '$STENKS smell level',
+          btnReset: 'Reset',
+          catatan: 'Honest note: the chart above is a joke simulation in your browser. For the real token price — once it launches — check the project’s official sources, not here.',
+          loreJudul: 'Why <span class="kuning">stenks</span>, not stonks?',
+          loreSub: 'Because every great token is born from one small mistake defended with total confidence.',
+          lore1Judul: 'A typo that became an identity',
+          lore1P: 'Stonks is taken by everyone. Stenks is the version brave enough to stand out: one letter off, but the aura is three levels higher. In meme world, what people remember isn’t the most correct — it’s the one that dares to be wrong with style.',
+          lore2Judul: 'Deadpan face, nerves of steel',
+          lore2P: 'Look at that expression: no smile, no panic, arms crossed tight. This is the face of someone who has watched charts go up and down a thousand times and still says, “relax, this is stenks.” The official mascot of anti-FOMO, anti-panic, anti-drama.',
+          lore3Judul: 'One arrow, one direction',
+          lore3P: 'That orange arrow isn’t just decoration — it’s a philosophy. In this picture it always points up and to the right. In the real world? Nobody can promise that. That’s why $STENKS doesn’t sell promises, just a meme that’s honest about itself.',
+          tokoJudul: 'Tokenomics <span class="kuning">(concept)</span>',
+          tokoSub: 'The draft initial distribution of $STENKS. Final numbers follow the official announcement at launch — if they change later, the official announcement wins, not this page.',
+          donatB: '1 Billion',
+          donatSmall: 'Concept total supply',
+          leg1: 'Liquidity<small>So the arrow has a road to move on</small>',
+          leg2: 'Community<small>For the loyal deadpan holders</small>',
+          leg3: 'Meme & marketing<small>Fuel for stickers, gifs, and healthy chaos</small>',
+          leg4: 'Team<small>The smallest slice — face stays deadpan</small>',
+          roadJudul: 'The <span class="kuning">smelly</span> roadmap',
+          roadSub: 'Four phases, no fancy dates. What matters is the smell getting stronger.',
+          fase1Label: 'PHASE 1 · UNDERWAY',
+          fase1Judul: 'The Smell Arrives',
+          fase1P: 'The meme is born, the $STENKS name is locked in, this website stands. The deadpan face is officially introduced to the world.',
+          fase2Label: 'PHASE 2',
+          fase2Judul: 'Arms-Crossed Community',
+          fase2P: 'Gather the stenkers: stickers, reply memes, and the ritual of crossing arms whenever the chart moves.',
+          fase3Label: 'PHASE 3',
+          fase3Judul: 'The Arrow Moves',
+          fase3P: 'Official token launch, with the contract address announced through official channels. Not through random comments.',
+          fase4Label: 'PHASE 4',
+          fase4Judul: 'Stenks Goes Global',
+          fase4P: 'People stop correcting the spelling. “Stenks” enters the meme dictionary. The face stays deadpan.',
+          amanJudul: 'Before you join <span class="kuning">stenks</span>',
+          amanSub: 'Memes can joke around; security can’t. These three steps apply to any token.',
+          langkah1B: 'Check the contract address from official sources',
+          langkah1P: 'Never trust a CA pasted in comment sections, DMs, or random groups. Scammers love copying meme token names.',
+          langkah2B: 'Use money you can afford to lose',
+          langkah2P: 'Meme tokens are high-risk entertainment. Treat it like a concert ticket: fun, but don’t use the grocery money.',
+          langkah3B: 'DYOR, then cross your arms',
+          langkah3P: 'Read, verify, then decide for yourself. Nobody can promise the arrow always points up.',
+          caLabel: 'OFFICIAL CONTRACT ADDRESS (CA)',
+          caNilai: 'Not shown yet',
+          caP: 'The official $STENKS CA will be placed in this box after launch. While this box is still empty, treat every $STENKS CA floating around out there as <b>not</b> from here.',
+          btnSalin: 'Copy the $STENKS ticker',
+          faqJudul: 'Frequently <span class="kuning">asked</span>',
+          faqSub: 'Short answers, as honest as the mascot’s face.',
+          faq1Q: 'What is $STENKS?',
+          faq1P: 'A meme token parodying “stonks”: a suited man with a deadpan face, arms crossed, an orange arrow pointing up, and a spelling that deliberately misses by one letter. Its main value is entertainment and community.',
+          faq2Q: 'Does $STENKS have utility?',
+          faq2P: 'Its official utility: making people smile and cross their arms with confidence. Beyond that, don’t expect promises of revolutionary technology — this page won’t make them up.',
+          faq3Q: 'Is the pump chart above the real price?',
+          faq3P: 'No. It’s an interactive toy in your browser: every click raises the line. The real price can only be checked on official markets after the token launches, and it won’t move that smoothly.',
+          faq4Q: 'Where is the official contract address?',
+          faq4P: 'Not shown on this page yet. After launch, the official CA will be placed in the “Contract Address” box above. A CA from anywhere else — comments, DMs, groups — should be treated as fake until proven otherwise.',
+          faq5Q: 'Is this financial advice?',
+          faq5P: 'Absolutely not. This is a meme page. The decision to buy or not is entirely yours, and so is the risk. Do your own research (DYOR) and don’t use money you need.',
+          footerBesar: '$STENKS <span>▲</span> deadpan face, rising arrow.',
+          footerP: '$STENKS is a meme/parody project. The content of this page is for entertainment, not financial advice, not an invitation to buy, and not a promise of profit. Meme tokens are high-risk and can lose all their value. Always verify the contract address from official sources and do your own research.',
+          salinOk: 'Ticker $STENKS copied. Face stays deadpan.',
+          salinGagal: 'Couldn’t copy automatically — the ticker is: $STENKS',
+          pesan: [
+            [0, 'DEADPAN', '<b>Still deadpan.</b> The face hasn’t moved. Hit PUMP to start the chaos.'],
+            [1, 'SMELLY', '<b>The smell is starting.</b> One pump. The eyebrows… still not moving.'],
+            [4, 'PUNGENT', '<b>Getting pungent.</b> The orange arrow is warming up. Arms still crossed.'],
+            [9, 'STENKS!', '<b>STENKS!</b> Even the eyes are sparkling. This is the aroma of meme success.'],
+            [16, 'EXPLODING', '<b>Smell level exploding.</b> The neighbors are crossing their arms too.'],
+            [26, 'LEGENDARY', '<b>Legendary.</b> You are officially an honorary stenker. The deadpan face has officially retired.']
+          ]
+        },
+        ja: {
+          _title: '$STENKS ― ストンクスじゃない、ステンクスだ',
+          _desc: '$STENKS ― 無表情とオレンジの矢印のミームトークン。ストンクスじゃない、ステンクスだ。',
+          _alt: 'STENKSミーム：黒いスーツで腕を組んだ、頭の長いハゲの男が、大きなオレンジの上向き矢印とSTENKSの文字がある青い株価ボードの前で横目で睨んでいる',
+          _bingkai: 'タッチしてSTENKSキャラクターの表情を変える',
+          _canvas: 'PUMPボタンを押すたびに上がる$STENKSのおもちゃチャート',
+          _donat: '構想トークノミクスのドーナツ図：流動性40パーセント、コミュニティ30パーセント、ミームとマーケティング20パーセント、チーム10パーセント',
+          _nav: 'ページナビゲーション',
+          _bahasa: '言語を選ぶ',
+          ticker1: '<b>$STENKS</b> <span class="naik">▲▲▲</span> 匂いが上昇中',
+          ticker2: 'STONKS？ <b>もう古い。</b>',
+          ticker3: '無表情 <span class="naik">▲</span> オレンジの矢印 <span class="naik">▲</span>',
+          ticker5: '腕組み、<b>パニックなし</b>',
+          navPump: 'パンプチャート',
+          navLore: 'なぜステンクス？',
+          navToko: 'トークノミクス',
+          navRoad: 'ロードマップ',
+          navFaq: 'よくある質問',
+          badge: 'ミームトークン · 無表情 · オレンジの矢印',
+          tagline: 'ストンクスじゃない。<em>ステンクスだ。</em>',
+          desc: 'みんなストンクス（stonks）を追いかけるのに忙しい。私たちはもっと正直な道を選んだ。タイプミスが格上げされてアイデンティティになったのだ。無表情ひとつ、腕組みひとつ、そして決して下を向かないオレンジの矢印ひとつ――少なくともこの絵の中では。',
+          ctaPump: '▲ パンプチャートで遊ぶ',
+          ctaLore: 'ロアを読む',
+          statMeme: 'ミーム',
+          statJanji: '甘い約束',
+          statPanah: 'オレンジの矢印',
+          statPercaya: '自信',
+          chip: '顔をタッチ ▲',
+          stikerAtas: '顔：無表情 ▲',
+          stikerBawah: 'ストンクスじゃない。<b>ステンクス。</b>',
+          pumpJudul: '<span class="kuning">上がるだけ</span>のチャート',
+          pumpSub: 'PUMPボタンを押して、ミーム経済の奇跡を見届けよう。このチャートはおもちゃだ。本物の価格でも、シグナルでも、助言でもない。上がるのは匂いのレベルだけ。',
+          layarPair: 'STENKS / 熱気',
+          layarPump: 'PUMP回数：',
+          layarStatus: '状態：',
+          meterLabel: '$STENKS 匂いレベル',
+          btnReset: 'リセット',
+          catatan: '正直な注意：上のチャートはブラウザ内の冗談シミュレーションです。本物のトークン価格は、リリース後にプロジェクトの公式情報源で確認してください。ここではありません。',
+          loreJudul: 'なぜストンクスではなく<span class="kuning">ステンクス</span>？',
+          loreSub: '優れたトークンはみな、絶対の自信で守り抜かれた小さなミスから生まれるからだ。',
+          lore1Judul: 'アイデンティティになったタイプミス',
+          lore1P: 'ストンクスはもうみんなが使っている。ステンクスは、あえて目立つ勇気のあるバージョンだ。一文字ずれているが、オーラは三段階上。ミームの世界で覚えられるのは一番正しいものではなく、スタイルを持って間違える勇気のあるものだ。',
+          lore2Judul: '無表情、鋼のメンタル',
+          lore2P: 'その表情を見てほしい。笑顔なし、パニックなし、腕はしっかり組まれている。チャートの上下を千回見て、それでも「落ち着け、これはステンクスだ」と言う人の顔だ。反FOMO、反パニック、反ドラマの公式マスコット。',
+          lore3Judul: '矢印ひとつ、方向ひとつ',
+          lore3P: 'あのオレンジの矢印はただの飾りではない。哲学だ。この絵では常に右上を指す。現実の世界では？　誰も約束できない。だから$STENKSは約束を売らない。自分に正直なミームだけを売る。',
+          tokoJudul: 'トークノミクス<span class="kuning">（構想）</span>',
+          tokoSub: '$STENKSの初期配分の草案です。最終的な数字はリリース時の公式発表に従います。後で変わった場合は、このページではなく公式発表が優先されます。',
+          donatB: '10億',
+          donatSmall: '構想上の総供給量',
+          leg1: '流動性<small>矢印が進む道のため</small>',
+          leg2: 'コミュニティ<small>忠実な無表情ホルダーのため</small>',
+          leg3: 'ミーム＆マーケティング<small>ステッカー、GIF、健全な混乱の燃料</small>',
+          leg4: 'チーム<small>最小の分け前――顔は無表情のまま</small>',
+          roadJudul: '<span class="kuning">匂う</span>ロードマップ',
+          roadSub: '4つのフェーズ、大げさな日付なし。大事なのは匂いが強くなること。',
+          fase1Label: 'フェーズ1 · 進行中',
+          fase1Judul: '匂いが届く',
+          fase1P: 'ミーム誕生、$STENKSの名前が確定、このウェブサイトが立ち上がる。無表情が公式に世界へ紹介される。',
+          fase2Label: 'フェーズ2',
+          fase2Judul: '腕組みコミュニティ',
+          fase2P: 'ステンカーを集める。ステッカー、返信ミーム、そしてチャートが動くたびに腕を組む儀式。',
+          fase3Label: 'フェーズ3',
+          fase3Judul: '矢印が動く',
+          fase3P: 'トークンの公式リリース。コントラクトアドレスは公式チャネルで発表される。ランダムなコメントからではない。',
+          fase4Label: 'フェーズ4',
+          fase4Judul: 'ステンクス、世界へ',
+          fase4P: '人々が綴りを直すのをやめる。「ステンクス」がミーム辞典に入る。顔は無表情のまま。',
+          amanJudul: '<span class="kuning">ステンクス</span>に参加する前に',
+          amanSub: 'ミームは冗談でいい。セキュリティはだめだ。この3ステップはあらゆるトークンに当てはまる。',
+          langkah1B: '公式情報源でコントラクトアドレスを確認',
+          langkah1P: 'コメント欄、DM、ランダムなグループに貼られたCAを決して信じないこと。詐欺師はミームトークンの名前を真似るのが大好きだ。',
+          langkah2B: '失ってもいいお金を使う',
+          langkah2P: 'ミームトークンは高リスクのエンタメだ。コンサートのチケットのように考えよう。楽しいが、食費は使わないこと。',
+          langkah3B: 'DYORして、腕を組む',
+          langkah3P: '読んで、確認して、自分で決める。矢印が常に上を向くと約束できる人はいない。',
+          caLabel: '公式コントラクトアドレス（CA）',
+          caNilai: 'まだ表示されていません',
+          caP: '公式の$STENKS CAはリリース後にこのボックスに掲載されます。このボックスが空の間は、外に出回るすべての$STENKS CAはここ発では<b>ない</b>ものとして扱ってください。',
+          btnSalin: '$STENKSティッカーをコピー',
+          faqJudul: 'よくある<span class="kuning">質問</span>',
+          faqSub: '短い答え、マスコットの顔と同じくらい正直に。',
+          faq1Q: '$STENKSとは？',
+          faq1P: '「ストンクス」をパロディにしたミームトークン。無表情で腕を組んだスーツの男、上を指すオレンジの矢印、そして意図的に一文字ずれた綴り。主な価値はエンタメとコミュニティだ。',
+          faq2Q: '$STENKSにユーティリティはある？',
+          faq2P: '公式ユーティリティは、人を笑顔にして自信を持って腕を組ませること。それ以外に革命的技術の約束は期待しないでほしい。このページは作り話をしない。',
+          faq3Q: '上のパンプチャートは本物の価格？',
+          faq3P: '違う。ブラウザ内のインタラクティブなおもちゃで、クリックするたびに線が上がる。本物の価格はトークンのリリース後に公式市場でのみ確認でき、こんなに滑らかには動かない。',
+          faq4Q: '公式コントラクトアドレスはどこ？',
+          faq4P: 'このページにはまだ表示されていない。リリース後、公式CAは上の「コントラクトアドレス」ボックスに掲載される。それ以外の場所――コメント、DM、グループ――のCAは、反証がない限り偽物として扱うこと。',
+          faq5Q: 'これは金融アドバイス？',
+          faq5P: 'まったく違う。これはミームのページだ。買うか買わないかの決定は完全にあなたのもので、リスクもあなたのもの。自分で調べて（DYOR）、必要なお金は使わないこと。',
+          footerBesar: '$STENKS <span>▲</span> 無表情、上がる矢印。',
+          footerP: '$STENKSはミーム／パロディプロジェクトです。このページの内容はエンタメ用であり、金融アドバイスでも、購入の勧誘でも、利益の約束でもありません。ミームトークンは高リスクで、価値のすべてを失う可能性があります。コントラクトアドレスは常に公式情報源で確認し、自分で調べてください。',
+          salinOk: '$STENKSティッカーをコピーしました。顔は無表情のまま。',
+          salinGagal: '自動コピーに失敗しました――ティッカーは $STENKS です',
+          pesan: [
+            [0, '無表情', '<b>まだ無表情。</b>顔は動いていない。PUMPを押して混乱を始めよう。'],
+            [1, '匂い始めた', '<b>匂いがし始めた。</b>パンプ1回。眉毛は…まだ動かない。'],
+            [4, '強烈', '<b>ますます強烈に。</b>オレンジの矢印がウォームアップ中。腕は組まれたまま。'],
+            [9, 'ステンクス！', '<b>ステンクス！</b>目までキラキラしている。これがミーム成功の香りだ。'],
+            [16, '爆発', '<b>匂いレベル爆発。</b>隣の人まで腕を組んでいる。'],
+            [26, '伝説', '<b>伝説級。</b>あなたは公式に名誉ステンカーだ。無表情は公式に引退した。']
+          ]
+        },
+        zh: {
+          _title: '$STENKS —— 不是 Stonks，这是 Stenks',
+          _desc: '$STENKS —— 面无表情、带橙色箭头的 meme 代币。不是 stonks，这是 stenks。',
+          _alt: 'STENKS meme：一个头型修长的秃头男人穿着黑西装、双臂交叉，在一块写着 STENKS、带大号橙色向上箭头的蓝色股票板前斜眼看着',
+          _bingkai: '点击切换 STENKS 角色的表情',
+          _canvas: '每按一次 PUMP 按钮就上升的 $STENKS 玩具图表',
+          _donat: '概念代币经济学环形图：流动性 40%，社区 30%，meme 与营销 20%，团队 10%',
+          _nav: '页面导航',
+          _bahasa: '选择语言',
+          ticker1: '<b>$STENKS</b> <span class="naik">▲▲▲</span> 臭味正在上升',
+          ticker2: 'STONKS？<b>过时了。</b>',
+          ticker3: '面无表情 <span class="naik">▲</span> 橙色箭头 <span class="naik">▲</span>',
+          ticker5: '双臂交叉，<b>绝不慌张</b>',
+          navPump: '拉盘图表',
+          navLore: '为什么是 Stenks？',
+          navToko: '代币经济学',
+          navRoad: '路线图',
+          navFaq: '常见问题',
+          badge: 'MEME 代币 · 面无表情 · 橙色箭头',
+          tagline: '不是 stonks。<em>这是 stenks。</em>',
+          desc: '所有人都在忙着追逐 stonks。我们选择了更诚实的道路：一个打错的字，升格成了身份。一张面无表情的脸、交叉的双臂，和一支永不向下的橙色箭头——至少在这张图里如此。',
+          ctaPump: '▲ 玩拉盘图表',
+          ctaLore: '阅读背景故事',
+          statMeme: 'Meme',
+          statJanji: '空头承诺',
+          statPanah: '橙色箭头',
+          statPercaya: '自信',
+          chip: '点一下这张脸 ▲',
+          stikerAtas: '表情：面无表情 ▲',
+          stikerBawah: '不是 STONKS。<b>是 STENKS。</b>',
+          pumpJudul: '<span class="kuning">只会上涨</span>的图表',
+          pumpSub: '按下 PUMP 按钮，见证 meme 经济的奇迹。这张图表只是个玩具——不是真实价格，不是信号，不是建议。上涨的只有臭味等级。',
+          layarPair: 'STENKS / 热情',
+          layarPump: 'PUMP 次数：',
+          layarStatus: '状态：',
+          meterLabel: '$STENKS 臭味等级',
+          btnReset: '重置',
+          catatan: '诚实提醒：上面的图表是你浏览器里的玩笑模拟。真实代币价格——发布之后——请查看项目官方渠道，不要看这里。',
+          loreJudul: '为什么是 <span class="kuning">stenks</span>，不是 stonks？',
+          loreSub: '因为每个优秀的代币，都诞生于一个被无比自信地坚持下来的小错误。',
+          lore1Judul: '成为身份的错别字',
+          lore1P: 'Stonks 已经被所有人用烂了。Stenks 是敢于与众不同的版本：差了一个字母，气场却高出三级。在 meme 的世界里，人们记住的不是最正确的，而是敢于错得有风格的。',
+          lore2Judul: '面无表情，钢铁心态',
+          lore2P: '看看这个表情：不微笑，不慌张，双臂紧紧交叉。这是一张看过图表涨跌一千次、依然会说“淡定，这是 stenks”的脸。反 FOMO、反慌张、反戏剧化的官方吉祥物。',
+          lore3Judul: '一支箭头，一个方向',
+          lore3P: '那支橙色箭头不只是装饰——它是一种哲学。在这张图里，它永远指向右上方。在现实世界呢？没人能保证。所以 $STENKS 不卖承诺，只卖一个对自己诚实的 meme。',
+          tokoJudul: '代币经济学<span class="kuning">（概念）</span>',
+          tokoSub: '$STENKS 的初始分配草案。最终数字以发布时的官方公告为准——如果之后有变化，以官方公告为准，而不是这个页面。',
+          donatB: '10 亿',
+          donatSmall: '概念总供应量',
+          leg1: '流动性<small>让箭头有路可走</small>',
+          leg2: '社区<small>献给忠诚的面无表情持有者</small>',
+          leg3: 'Meme 与营销<small>贴纸、动图和健康混乱的燃料</small>',
+          leg4: '团队<small>最小的一份——表情依然面无表情</small>',
+          roadJudul: '<span class="kuning">臭味</span>路线图',
+          roadSub: '四个阶段，没有浮夸的日期。重要的是臭味越来越浓。',
+          fase1Label: '阶段 1 · 进行中',
+          fase1Judul: '臭味飘到',
+          fase1P: 'Meme 诞生，$STENKS 的名字锁定，这个网站上线。面无表情正式向世界亮相。',
+          fase2Label: '阶段 2',
+          fase2Judul: '双臂交叉社区',
+          fase2P: '聚集 stenker 们：贴纸、回复 meme，以及每当图表变动就交叉双臂的仪式。',
+          fase3Label: '阶段 3',
+          fase3Judul: '箭头动起来',
+          fase3P: '代币正式发布，合约地址通过官方渠道公布。不是通过随机评论。',
+          fase4Label: '阶段 4',
+          fase4Judul: 'Stenks 走向世界',
+          fase4P: '人们不再纠正拼写。“Stenks”进入 meme 词典。表情依然面无表情。',
+          amanJudul: '加入 <span class="kuning">stenks</span> 之前',
+          amanSub: 'Meme 可以开玩笑，安全不行。这三步适用于任何代币。',
+          langkah1B: '从官方渠道核对合约地址',
+          langkah1P: '永远不要相信贴在评论区、私信或随机群组里的 CA。骗子最爱模仿 meme 代币的名字。',
+          langkah2B: '用你输得起的钱',
+          langkah2P: 'Meme 代币是高风险娱乐。把它当演唱会门票：好玩，但别用买菜钱。',
+          langkah3B: 'DYOR，然后交叉双臂',
+          langkah3P: '阅读、核实，再自己做决定。没人能保证箭头永远向上。',
+          caLabel: '官方合约地址（CA）',
+          caNilai: '尚未显示',
+          caP: '$STENKS 的官方 CA 将在发布后放在这个框里。只要这个框还是空的，外面流传的所有 $STENKS CA 都应视为<b>不是</b>来自这里。',
+          btnSalin: '复制 $STENKS 代码',
+          faqJudul: '常见<span class="kuning">问题</span>',
+          faqSub: '简短的回答，和吉祥物的脸一样诚实。',
+          faq1Q: '什么是 $STENKS？',
+          faq1P: '一个戏仿“stonks”的 meme 代币：西装革履、面无表情、双臂交叉的男人，一支向上的橙色箭头，和一个故意差了一个字母的拼写。它的主要价值是娱乐和社区。',
+          faq2Q: '$STENKS 有实用功能吗？',
+          faq2P: '它的官方功能是：让人微笑，并自信地交叉双臂。除此之外，别指望革命性技术的承诺——这个页面不会编造。',
+          faq3Q: '上面的拉盘图表是真实价格吗？',
+          faq3P: '不是。它是你浏览器里的互动玩具：每点一次，线就上升一次。真实价格只能在代币发布后在官方市场查看，而且不会动得这么顺滑。',
+          faq4Q: '官方合约地址在哪里？',
+          faq4P: '这个页面上还没有显示。发布后，官方 CA 会放在上面的“合约地址”框里。来自其他地方——评论、私信、群组——的 CA，在证明相反之前都应视为假的。',
+          faq5Q: '这是财务建议吗？',
+          faq5P: '完全不是。这是一个 meme 页面。买或不买的决定完全属于你，风险也属于你。自己做研究（DYOR），不要用你需要的钱。',
+          footerBesar: '$STENKS <span>▲</span> 面无表情，箭头向上。',
+          footerP: '$STENKS 是一个 meme/戏仿项目。本页内容仅供娱乐，不是财务建议，不是购买邀请，也不是盈利承诺。Meme 代币风险很高，可能失去全部价值。始终通过官方渠道核实合约地址，并自己做研究。',
+          salinOk: '已复制 $STENKS 代码。表情依然面无表情。',
+          salinGagal: '自动复制失败——代码是：$STENKS',
+          pesan: [
+            [0, '面无表情', '<b>依然面无表情。</b>脸还没动。按下 PUMP，开始混乱。'],
+            [1, '有味道了', '<b>味道开始飘出来了。</b>拉盘一次。眉毛……还是没动。'],
+            [4, '越来越冲', '<b>越来越冲了。</b>橙色箭头正在热身。双臂依然交叉。'],
+            [9, 'STENKS！', '<b>STENKS！</b>眼睛都开始发光了。这是 meme 成功的香气。'],
+            [16, '爆发', '<b>臭味等级爆发。</b>邻居都开始交叉双臂了。'],
+            [26, '传奇', '<b>传奇级别。</b>你正式成为荣誉 stenker。面无表情正式退休。']
+          ]
+        },
+        ru: {
+          _title: '$STENKS — Не Stonks, а Stenks',
+          _desc: '$STENKS — мем-токен с каменным лицом и оранжевой стрелкой. Не stonks, а stenks.',
+          _alt: 'Мем STENKS: лысый мужчина с вытянутой головой в чёрном костюме, руки скрещены, косо смотрит перед синей биржевой доской с большой оранжевой стрелкой вверх и надписью STENKS',
+          _bingkai: 'Коснись, чтобы сменить выражение лица персонажа STENKS',
+          _canvas: 'Игрушечный график $STENKS, который растёт при каждом нажатии кнопки PUMP',
+          _donat: 'Кольцевая диаграмма концепции токеномики: ликвидность 40 процентов, сообщество 30 процентов, мемы и маркетинг 20 процентов, команда 10 процентов',
+          _nav: 'Навигация по странице',
+          _bahasa: 'Выбрать язык',
+          ticker1: '<b>$STENKS</b> <span class="naik">▲▲▲</span> ЗАПАХ РАСТЁТ',
+          ticker2: 'STONKS? <b>ПРОШЛЫЙ ВЕК.</b>',
+          ticker3: 'КАМЕННОЕ ЛИЦО <span class="naik">▲</span> ОРАНЖЕВАЯ СТРЕЛКА <span class="naik">▲</span>',
+          ticker5: 'РУКИ СКРЕЩЕНЫ, <b>БЕЗ ПАНИКИ</b>',
+          navPump: 'График пампа',
+          navLore: 'Почему Stenks?',
+          navToko: 'Токеномика',
+          navRoad: 'Дорожная карта',
+          navFaq: 'Вопросы',
+          badge: 'МЕМ-ТОКЕН · КАМЕННОЕ ЛИЦО · ОРАНЖЕВАЯ СТРЕЛКА',
+          tagline: 'Не stonks. <em>Это stenks.</em>',
+          desc: 'Все остальные заняты погоней за stonks. Мы выбрали более честный путь: опечатка, повышенная до идентичности. Одно каменное лицо, скрещённые руки и одна оранжевая стрелка, которая никогда не показывает вниз — по крайней мере, на этой картинке.',
+          ctaPump: '▲ Играть с графиком пампа',
+          ctaLore: 'Читать лор',
+          statMeme: 'Мем',
+          statJanji: 'Пустые обещания',
+          statPanah: 'Оранжевая стрелка',
+          statPercaya: 'Уверенность',
+          chip: 'Коснись лица ▲',
+          stikerAtas: 'ЛИЦО: КАМЕННОЕ ▲',
+          stikerBawah: 'НЕ STONKS. <b>STENKS.</b>',
+          pumpJudul: 'График, который <span class="kuning">только растёт</span>',
+          pumpSub: 'Нажми кнопку PUMP и узри чудо мем-экономики. Этот график — игрушка: не настоящая цена, не сигнал и не совет. Растёт только уровень запаха.',
+          layarPair: 'STENKS / ХАЙП',
+          layarPump: 'ПАМП №',
+          layarStatus: 'СТАТУС:',
+          meterLabel: 'Уровень запаха $STENKS',
+          btnReset: 'Сброс',
+          catatan: 'Честная оговорка: график выше — шуточная симуляция в твоём браузере. Настоящую цену токена — после запуска — смотри в официальных источниках проекта, а не здесь.',
+          loreJudul: 'Почему <span class="kuning">stenks</span>, а не stonks?',
+          loreSub: 'Потому что каждый великий токен рождается из одной маленькой ошибки, которую отстаивают с полной уверенностью.',
+          lore1Judul: 'Опечатка, ставшая идентичностью',
+          lore1P: 'Stonks уже занят всеми. Stenks — версия, которая не боится выделяться: одна буква мимо, зато аура на три уровня выше. В мире мемов запоминают не самого правильного, а того, кто осмеливается ошибаться со стилем.',
+          lore2Judul: 'Каменное лицо, стальные нервы',
+          lore2P: 'Посмотри на это выражение: без улыбки, без паники, руки плотно скрещены. Это лицо человека, который тысячу раз видел взлёты и падения графиков и всё равно говорит: «спокойно, это stenks». Официальный талисман анти-FOMO, анти-паники и анти-драмы.',
+          lore3Judul: 'Одна стрелка, одно направление',
+          lore3P: 'Эта оранжевая стрелка — не просто украшение, это философия. На картинке она всегда показывает вправо и вверх. В реальном мире? Никто не может этого обещать. Поэтому $STENKS продаёт не обещания, а мем, честный с самим собой.',
+          tokoJudul: 'Токеномика <span class="kuning">(концепция)</span>',
+          tokoSub: 'Черновик первоначального распределения $STENKS. Итоговые цифры — по официальному объявлению при запуске: если позже что-то изменится, действует официальное объявление, а не эта страница.',
+          donatB: '1 миллиард',
+          donatSmall: 'Концепция общего предложения',
+          leg1: 'Ликвидность<small>Чтобы у стрелки была дорога для движения</small>',
+          leg2: 'Сообщество<small>Для верных держателей с каменным лицом</small>',
+          leg3: 'Мемы и маркетинг<small>Топливо для стикеров, гифок и здорового хаоса</small>',
+          leg4: 'Команда<small>Самая маленькая доля — лицо остаётся каменным</small>',
+          roadJudul: '<span class="kuning">Пахнущая</span> дорожная карта',
+          roadSub: 'Четыре фазы, без громких дат. Главное — чтобы запах усиливался.',
+          fase1Label: 'ФАЗА 1 · ИДЁТ',
+          fase1Judul: 'Запах долетел',
+          fase1P: 'Мем родился, имя $STENKS закреплено, этот сайт стоит. Каменное лицо официально представлено миру.',
+          fase2Label: 'ФАЗА 2',
+          fase2Judul: 'Сообщество скрещённых рук',
+          fase2P: 'Собираем стенкеров: стикеры, мемы в ответах и ритуал скрещивать руки при каждом движении графика.',
+          fase3Label: 'ФАЗА 3',
+          fase3Judul: 'Стрелка движется',
+          fase3P: 'Официальный запуск токена, адрес контракта — только через официальные каналы. Не через случайные комментарии.',
+          fase4Label: 'ФАЗА 4',
+          fase4Judul: 'Stenks покоряет мир',
+          fase4P: 'Люди перестают исправлять написание. «Stenks» входит в словарь мемов. Лицо остаётся каменным.',
+          amanJudul: 'Прежде чем присоединиться к <span class="kuning">stenks</span>',
+          amanSub: 'Мемы могут шутить, безопасность — нет. Эти три шага подходят для любого токена.',
+          langkah1B: 'Проверяй адрес контракта в официальных источниках',
+          langkah1P: 'Никогда не верь CA из комментариев, личных сообщений или случайных групп. Мошенники обожают копировать названия мем-токенов.',
+          langkah2B: 'Используй деньги, которые готов потерять',
+          langkah2P: 'Мем-токены — развлечение с высоким риском. Считай это билетом на концерт: весело, но не на деньги на продукты.',
+          langkah3B: 'DYOR, затем скрести руки',
+          langkah3P: 'Читай, проверяй и решай сам. Никто не может обещать, что стрелка всегда будет показывать вверх.',
+          caLabel: 'ОФИЦИАЛЬНЫЙ АДРЕС КОНТРАКТА (CA)',
+          caNilai: 'Пока не показан',
+          caP: 'Официальный CA $STENKS появится в этом окошке после запуска. Пока оно пустое, считай любой CA $STENKS, гуляющий снаружи, <b>не</b> отсюда.',
+          btnSalin: 'Скопировать тикер $STENKS',
+          faqJudul: 'Часто <span class="kuning">спрашивают</span>',
+          faqSub: 'Короткие ответы, честные, как лицо талисмана.',
+          faq1Q: 'Что такое $STENKS?',
+          faq1P: 'Мем-токен, пародирующий «stonks»: мужчина в костюме с каменным лицом, скрещённые руки, оранжевая стрелка вверх и написание, намеренно промахивающееся на одну букву. Главная ценность — развлечение и сообщество.',
+          faq2Q: 'Есть ли у $STENKS полезность?',
+          faq2P: 'Его официальная полезность: заставлять людей улыбаться и уверенно скрещивать руки. В остальном не жди обещаний революционных технологий — эта страница их не выдумывает.',
+          faq3Q: 'График пампа выше — настоящая цена?',
+          faq3P: 'Нет. Это интерактивная игрушка в твоём браузере: каждый клик поднимает линию. Настоящую цену можно посмотреть только на официальных рынках после запуска токена, и двигаться она будет не так гладко.',
+          faq4Q: 'Где официальный адрес контракта?',
+          faq4P: 'На этой странице пока не показан. После запуска официальный CA появится в окошке «Адрес контракта» выше. CA из любого другого места — комментариев, личных сообщений, групп — считай поддельным, пока не доказано обратное.',
+          faq5Q: 'Это финансовый совет?',
+          faq5P: 'Совершенно нет. Это мем-страница. Решение покупать или нет — полностью твоё, и риск тоже твой. Проводи собственное исследование (DYOR) и не используй деньги, которые тебе нужны.',
+          footerBesar: '$STENKS <span>▲</span> каменное лицо, растущая стрелка.',
+          footerP: '$STENKS — мем/пародийный проект. Содержание этой страницы — для развлечения, а не финансовый совет, не приглашение покупать и не обещание прибыли. Мем-токены высокорискованны и могут потерять всю стоимость. Всегда проверяй адрес контракта в официальных источниках и проводи собственное исследование.',
+          salinOk: 'Тикер $STENKS скопирован. Лицо остаётся каменным.',
+          salinGagal: 'Не удалось скопировать автоматически — тикер: $STENKS',
+          pesan: [
+            [0, 'КАМЕННОЕ', '<b>Всё ещё каменное.</b> Лицо не двинулось. Нажми PUMP, чтобы начать хаос.'],
+            [1, 'ПАХНЕТ', '<b>Запах начинается.</b> Один памп. Брови… всё ещё не двигаются.'],
+            [4, 'РЕЗКИЙ', '<b>Запах усиливается.</b> Оранжевая стрелка разминается. Руки всё ещё скрещены.'],
+            [9, 'STENKS!', '<b>STENKS!</b> Даже глаза засверкали. Это аромат мем-успеха.'],
+            [16, 'ВЗРЫВ', '<b>Уровень запаха взрывается.</b> Соседи тоже скрещивают руки.'],
+            [26, 'ЛЕГЕНДА', '<b>Легендарно.</b> Ты официально почётный стенкер. Каменное лицо официально ушло на пенсию.']
+          ]
+        },
+        vi: {
+          _title: '$STENKS — Không phải Stonks, đây là Stenks',
+          _desc: '$STENKS — token meme mặt lạnh với mũi tên cam. Không phải stonks, đây là stenks.',
+          _alt: 'Meme STENKS: người đàn ông hói đầu dài mặc vest đen, khoanh tay, liếc xéo trước bảng chứng khoán xanh với mũi tên cam lớn chỉ lên và chữ STENKS',
+          _bingkai: 'Chạm để đổi biểu cảm gương mặt nhân vật STENKS',
+          _canvas: 'Biểu đồ đồ chơi $STENKS tăng mỗi khi nhấn nút PUMP',
+          _donat: 'Biểu đồ vòng tokenomics ý tưởng: thanh khoản 40 phần trăm, cộng đồng 30 phần trăm, meme và marketing 20 phần trăm, đội ngũ 10 phần trăm',
+          _nav: 'Điều hướng trang',
+          _bahasa: 'Chọn ngôn ngữ',
+          ticker1: '<b>$STENKS</b> <span class="naik">▲▲▲</span> MÙI ĐANG TĂNG',
+          ticker2: 'STONKS? <b>XƯA RỒI.</b>',
+          ticker3: 'MẶT LẠNH <span class="naik">▲</span> MŨI TÊN CAM <span class="naik">▲</span>',
+          ticker5: 'KHOANH TAY, <b>KHÔNG HOẢNG</b>',
+          navPump: 'Biểu đồ Pump',
+          navLore: 'Vì sao Stenks?',
+          navToko: 'Tokenomics',
+          navRoad: 'Lộ trình',
+          navFaq: 'Hỏi đáp',
+          badge: 'TOKEN MEME · MẶT LẠNH · MŨI TÊN CAM',
+          tagline: 'Không phải stonks. <em>Đây là stenks.</em>',
+          desc: 'Mọi người bận rộn đuổi theo stonks. Chúng tôi chọn con đường trung thực hơn: một lỗi gõ phím được thăng cấp thành bản sắc. Một gương mặt lạnh, hai tay khoanh lại, và một mũi tên cam không bao giờ chỉ xuống — ít nhất là trong bức hình này.',
+          ctaPump: '▲ Chơi biểu đồ Pump',
+          ctaLore: 'Đọc lore',
+          statMeme: 'Meme',
+          statJanji: 'Lời hứa suông',
+          statPanah: 'Mũi tên cam',
+          statPercaya: 'Tự tin',
+          chip: 'Chạm vào mặt ▲',
+          stikerAtas: 'MẶT: LẠNH ▲',
+          stikerBawah: 'KHÔNG PHẢI STONKS. <b>STENKS.</b>',
+          pumpJudul: 'Biểu đồ <span class="kuning">chỉ biết tăng</span>',
+          pumpSub: 'Nhấn nút PUMP và chứng kiến phép màu của kinh tế meme. Biểu đồ này là đồ chơi — không phải giá thật, không phải tín hiệu, không phải lời khuyên. Thứ duy nhất tăng là mức độ mùi.',
+          layarPair: 'STENKS / NHIỆT',
+          layarPump: 'PUMP LẦN',
+          layarStatus: 'TRẠNG THÁI:',
+          meterLabel: 'Mức mùi $STENKS',
+          btnReset: 'Đặt lại',
+          catatan: 'Lưu ý thật lòng: biểu đồ trên là mô phỏng đùa trong trình duyệt của bạn. Giá token thật — khi đã ra mắt — hãy xem ở nguồn chính thức của dự án, không phải ở đây.',
+          loreJudul: 'Vì sao <span class="kuning">stenks</span>, không phải stonks?',
+          loreSub: 'Vì mọi token hay ho đều sinh ra từ một sai lầm nhỏ được bảo vệ bằng sự tự tin tuyệt đối.',
+          lore1Judul: 'Lỗi gõ phím thành bản sắc',
+          lore1P: 'Stonks đã bị mọi người dùng hết rồi. Stenks là phiên bản dám khác biệt: lệch một chữ cái, nhưng khí chất cao hơn ba bậc. Trong thế giới meme, thứ được nhớ không phải thứ đúng nhất — mà là thứ dám sai một cách có phong cách.',
+          lore2Judul: 'Mặt lạnh, tinh thần thép',
+          lore2P: 'Nhìn biểu cảm đó: không cười, không hoảng, tay khoanh chặt. Đây là gương mặt của người đã xem biểu đồ lên xuống cả nghìn lần mà vẫn nói: “bình tĩnh, đây là stenks”. Linh vật chính thức của anti-FOMO, anti-hoảng loạn, anti-drama.',
+          lore3Judul: 'Một mũi tên, một hướng',
+          lore3P: 'Mũi tên cam đó không chỉ là trang trí — đó là triết lý. Trong bức hình này, nó luôn chỉ lên góc phải. Ngoài đời thật? Không ai hứa được điều đó. Vì vậy $STENKS không bán lời hứa, chỉ bán một meme trung thực với chính nó.',
+          tokoJudul: 'Tokenomics <span class="kuning">(ý tưởng)</span>',
+          tokoSub: 'Bản nháp phân bổ ban đầu của $STENKS. Con số cuối cùng theo thông báo chính thức khi ra mắt — nếu sau này thay đổi, thông báo chính thức mới là thứ có hiệu lực, không phải trang này.',
+          donatB: '1 tỷ',
+          donatSmall: 'Tổng cung ý tưởng',
+          leg1: 'Thanh khoản<small>Để mũi tên có đường mà đi</small>',
+          leg2: 'Cộng đồng<small>Dành cho những holder mặt lạnh trung thành</small>',
+          leg3: 'Meme & marketing<small>Nhiên liệu cho sticker, gif và sự hỗn loạn lành mạnh</small>',
+          leg4: 'Đội ngũ<small>Phần nhỏ nhất — mặt vẫn lạnh</small>',
+          roadJudul: 'Lộ trình <span class="kuning">bốc mùi</span>',
+          roadSub: 'Bốn giai đoạn, không ngày tháng hoa mỹ. Quan trọng là mùi ngày càng rõ.',
+          fase1Label: 'GIAI ĐOẠN 1 · ĐANG CHẠY',
+          fase1Judul: 'Mùi đã tới',
+          fase1P: 'Meme ra đời, tên $STENKS được chốt, website này đứng vững. Gương mặt lạnh chính thức ra mắt thế giới.',
+          fase2Label: 'GIAI ĐOẠN 2',
+          fase2Judul: 'Cộng đồng khoanh tay',
+          fase2P: 'Tập hợp các stenker: sticker, meme đáp trả, và nghi thức khoanh tay mỗi khi biểu đồ nhúc nhích.',
+          fase3Label: 'GIAI ĐOẠN 3',
+          fase3Judul: 'Mũi tên chuyển động',
+          fase3P: 'Token ra mắt chính thức, địa chỉ hợp đồng được thông báo qua kênh chính thức. Không phải qua bình luận ngẫu nhiên.',
+          fase4Label: 'GIAI ĐOẠN 4',
+          fase4Judul: 'Stenks ra thế giới',
+          fase4P: 'Mọi người ngừng sửa chính tả của nó. “Stenks” vào từ điển meme. Gương mặt vẫn lạnh.',
+          amanJudul: 'Trước khi tham gia <span class="kuning">stenks</span>',
+          amanSub: 'Meme có thể đùa, bảo mật thì không. Ba bước này áp dụng cho mọi token.',
+          langkah1B: 'Kiểm tra địa chỉ hợp đồng từ nguồn chính thức',
+          langkah1P: 'Đừng bao giờ tin CA dán trong phần bình luận, tin nhắn riêng hay nhóm ngẫu nhiên. Lừa đảo rất thích sao chép tên token meme.',
+          langkah2B: 'Dùng tiền bạn có thể mất',
+          langkah2P: 'Token meme là giải trí rủi ro cao. Hãy coi như vé xem hòa nhạc: vui, nhưng đừng dùng tiền đi chợ.',
+          langkah3B: 'DYOR, rồi khoanh tay',
+          langkah3P: 'Đọc, kiểm chứng, rồi tự quyết định. Không ai hứa được mũi tên luôn chỉ lên.',
+          caLabel: 'ĐỊA CHỈ HỢP ĐỒNG (CA) CHÍNH THỨC',
+          caNilai: 'Chưa hiển thị',
+          caP: 'CA chính thức của $STENKS sẽ được đặt vào ô này sau khi ra mắt. Khi ô này còn trống, hãy coi mọi CA $STENKS trôi nổi ngoài kia là <b>không</b> phải từ đây.',
+          btnSalin: 'Sao chép mã $STENKS',
+          faqJudul: 'Câu hỏi <span class="kuning">thường gặp</span>',
+          faqSub: 'Câu trả lời ngắn gọn, trung thực như gương mặt linh vật.',
+          faq1Q: '$STENKS là gì?',
+          faq1P: 'Một token meme nhại “stonks”: người đàn ông mặc vest mặt lạnh, khoanh tay, mũi tên cam chỉ lên, và cách viết cố tình lệch một chữ cái. Giá trị chính của nó là giải trí và cộng đồng.',
+          faq2Q: '$STENKS có tiện ích gì không?',
+          faq2P: 'Tiện ích chính thức của nó: làm mọi người mỉm cười và khoanh tay đầy tự tin. Ngoài ra, đừng kỳ vọng lời hứa công nghệ cách mạng — trang này sẽ không bịa ra.',
+          faq3Q: 'Biểu đồ pump ở trên là giá thật à?',
+          faq3P: 'Không. Đó là đồ chơi tương tác trong trình duyệt của bạn: mỗi cú nhấp làm đường đi lên. Giá thật chỉ xem được ở thị trường chính thức sau khi token ra mắt, và nó sẽ không chạy mượt như vậy đâu.',
+          faq4Q: 'Địa chỉ hợp đồng chính thức ở đâu?',
+          faq4P: 'Chưa hiển thị trên trang này. Sau khi ra mắt, CA chính thức sẽ được đặt vào ô “Địa chỉ hợp đồng” ở trên. CA từ nơi khác — bình luận, tin nhắn riêng, nhóm — hãy coi là giả cho đến khi được chứng minh ngược lại.',
+          faq5Q: 'Đây có phải lời khuyên tài chính không?',
+          faq5P: 'Hoàn toàn không. Đây là trang meme. Quyết định mua hay không hoàn toàn là của bạn, rủi ro cũng vậy. Hãy tự nghiên cứu (DYOR) và đừng dùng tiền bạn cần.',
+          footerBesar: '$STENKS <span>▲</span> mặt lạnh, mũi tên tăng.',
+          footerP: '$STENKS là dự án meme/nhại. Nội dung trang này để giải trí, không phải lời khuyên tài chính, không phải lời mời mua, và không phải lời hứa lợi nhuận. Token meme rủi ro cao và có thể mất toàn bộ giá trị. Luôn kiểm chứng địa chỉ hợp đồng từ nguồn chính thức và tự nghiên cứu.',
+          salinOk: 'Đã sao chép mã $STENKS. Mặt vẫn lạnh.',
+          salinGagal: 'Không sao chép tự động được — mã là: $STENKS',
+          pesan: [
+            [0, 'MẶT LẠNH', '<b>Vẫn mặt lạnh.</b> Gương mặt chưa nhúc nhích. Nhấn PUMP để bắt đầu hỗn loạn.'],
+            [1, 'BỐC MÙI', '<b>Mùi bắt đầu bốc lên.</b> Một lần pump. Lông mày… vẫn không động đậy.'],
+            [4, 'NỒNG HƠN', '<b>Ngày càng nồng.</b> Mũi tên cam bắt đầu khởi động. Tay vẫn khoanh.'],
+            [9, 'STENKS!', '<b>STENKS!</b> Mắt còn sáng long lanh. Đây là hương vị của thành công meme.'],
+            [16, 'BÙNG NỔ', '<b>Mức mùi bùng nổ.</b> Hàng xóm cũng khoanh tay theo.'],
+            [26, 'HUYỀN THOẠI', '<b>Huyền thoại.</b> Bạn chính thức là stenker danh dự. Gương mặt lạnh chính thức nghỉ hưu.']
+          ]
+        },
+        ar: {
+          _title: '$STENKS — ليس Stonks، هذا Stenks',
+          _desc: '$STENKS — توكن ميم بوجه جامد وسهم برتقالي. ليس stonks، هذا stenks.',
+          _alt: 'ميم STENKS: رجل أصلع برأس ممدود يرتدي بدلة سوداء وذراعاه متقاطعتان، ينظر جانبًا أمام لوحة أسهم زرقاء عليها سهم برتقالي كبير يشير إلى الأعلى وكلمة STENKS',
+          _bingkai: 'المس لتغيير تعبير وجه شخصية STENKS',
+          _canvas: 'مخطط لعبة $STENKS يرتفع كلما ضُغط زر PUMP',
+          _donat: 'مخطط دائري لاقتصاديات التوكن التصورية: السيولة 40 بالمئة، المجتمع 30 بالمئة، الميم والتسويق 20 بالمئة، الفريق 10 بالمئة',
+          _nav: 'التنقل في الصفحة',
+          _bahasa: 'اختر اللغة',
+          ticker1: '<b>$STENKS</b> <span class="naik">▲▲▲</span> الرائحة ترتفع',
+          ticker2: 'STONKS؟ <b>انتهى زمنه.</b>',
+          ticker3: 'وجه جامد <span class="naik">▲</span> سهم برتقالي <span class="naik">▲</span>',
+          ticker5: 'ذراعان متقاطعتان، <b>لا ذعر</b>',
+          navPump: 'مخطط الضخ',
+          navLore: 'لماذا Stenks؟',
+          navToko: 'اقتصاديات التوكن',
+          navRoad: 'خارطة الطريق',
+          navFaq: 'الأسئلة الشائعة',
+          badge: 'توكن ميم · وجه جامد · سهم برتقالي',
+          tagline: 'ليس stonks. <em>هذا stenks.</em>',
+          desc: 'الجميع مشغولون بمطاردة stonks. اخترنا الطريق الأكثر صدقًا: خطأ مطبعي ترقّى ليصبح هوية. وجه جامد واحد، وذراعان متقاطعتان، وسهم برتقالي واحد لا يشير إلى الأسفل أبدًا — على الأقل في هذه الصورة.',
+          ctaPump: '▲ العب بمخطط الضخ',
+          ctaLore: 'اقرأ القصة',
+          statMeme: 'ميم',
+          statJanji: 'وعود فارغة',
+          statPanah: 'سهم برتقالي',
+          statPercaya: 'ثقة',
+          chip: 'المس الوجه ▲',
+          stikerAtas: 'الوجه: جامد ▲',
+          stikerBawah: 'ليس STONKS. <b>STENKS.</b>',
+          pumpJudul: 'المخطط الذي <span class="kuning">لا يعرف إلا الصعود</span>',
+          pumpSub: 'اضغط زر PUMP وشاهد معجزة اقتصاد الميم. هذا المخطط لعبة — ليس سعرًا حقيقيًا، ولا إشارة، ولا نصيحة. الشيء الوحيد الذي يرتفع هو مستوى الرائحة.',
+          layarPair: 'STENKS / حماس',
+          layarPump: 'عدد مرات الضخ: ',
+          layarStatus: 'الحالة:',
+          meterLabel: 'مستوى رائحة $STENKS',
+          btnReset: 'إعادة تعيين',
+          catatan: 'ملاحظة صادقة: المخطط أعلاه محاكاة للمزاح في متصفحك. سعر التوكن الحقيقي — بعد إطلاقه — تحقق منه من مصادر المشروع الرسمية، لا من هنا.',
+          loreJudul: 'لماذا <span class="kuning">stenks</span> وليس stonks؟',
+          loreSub: 'لأن كل توكن عظيم يولد من خطأ صغير واحد يُدافع عنه بثقة كاملة.',
+          lore1Judul: 'خطأ مطبعي أصبح هوية',
+          lore1P: 'كلمة stonks يستخدمها الجميع. أما stenks فهي النسخة التي تجرؤ على الاختلاف: حرف واحد في غير مكانه، لكن الهالة أعلى بثلاث درجات. في عالم الميم، ما يتذكره الناس ليس الأكثر صحة — بل من يجرؤ على الخطأ بأسلوب.',
+          lore2Judul: 'وجه جامد، أعصاب من فولاذ',
+          lore2P: 'انظر إلى هذا التعبير: لا ابتسامة، لا ذعر، والذراعان متقاطعتان بإحكام. هذا وجه من شاهد المخططات تصعد وتهبط ألف مرة وما زال يقول: «اهدأ، هذا stenks». التميمة الرسمية ضد الخوف من فوات الفرصة وضد الذعر وضد الدراما.',
+          lore3Judul: 'سهم واحد، اتجاه واحد',
+          lore3P: 'ذلك السهم البرتقالي ليس مجرد زينة — إنه فلسفة. في هذه الصورة يشير دائمًا إلى الأعلى واليمين. في العالم الحقيقي؟ لا أحد يستطيع أن يعد بذلك. لهذا لا يبيع $STENKS الوعود، بل ميمًا صادقًا مع نفسه فقط.',
+          tokoJudul: 'اقتصاديات التوكن <span class="kuning">(تصور)</span>',
+          tokoSub: 'مسودة التوزيع الأولي لـ $STENKS. الأرقام النهائية تتبع الإعلان الرسمي عند الإطلاق — إذا تغيرت لاحقًا، فالإعلان الرسمي هو المعتمد، لا هذه الصفحة.',
+          donatB: 'مليار واحد',
+          donatSmall: 'إجمالي العرض التصوري',
+          leg1: 'السيولة<small>حتى يجد السهم طريقًا يتحرك فيه</small>',
+          leg2: 'المجتمع<small>لأصحاب الوجه الجامد الأوفياء</small>',
+          leg3: 'الميم والتسويق<small>وقود الملصقات والصور المتحركة والفوضى الصحية</small>',
+          leg4: 'الفريق<small>الحصة الأصغر — والوجه يبقى جامدًا</small>',
+          roadJudul: 'خارطة طريق <span class="kuning">الرائحة</span>',
+          roadSub: 'أربع مراحل، بلا تواريخ مبالغ فيها. المهم أن تشتد الرائحة.',
+          fase1Label: 'المرحلة 1 · جارية',
+          fase1Judul: 'وصلت الرائحة',
+          fase1P: 'وُلد الميم، وثُبّت اسم $STENKS، وقام هذا الموقع. قُدّم الوجه الجامد رسميًا إلى العالم.',
+          fase2Label: 'المرحلة 2',
+          fase2Judul: 'مجتمع الذراعين المتقاطعتين',
+          fase2P: 'اجمع الستينكرز: ملصقات، وميمات رد، وطقس تقاطع الذراعين كلما تحرك المخطط.',
+          fase3Label: 'المرحلة 3',
+          fase3Judul: 'السهم يتحرك',
+          fase3P: 'الإطلاق الرسمي للتوكن، وعنوان العقد يُعلن عبر القنوات الرسمية. لا عبر تعليقات عشوائية.',
+          fase4Label: 'المرحلة 4',
+          fase4Judul: 'Stenks يغزو العالم',
+          fase4P: 'يتوقف الناس عن تصحيح إملائه. تدخل «stenks» قاموس الميم. والوجه يبقى جامدًا.',
+          amanJudul: 'قبل أن تنضم إلى <span class="kuning">stenks</span>',
+          amanSub: 'الميمات تستطيع المزاح، أما الأمان فلا. هذه الخطوات الثلاث تنطبق على أي توكن.',
+          langkah1B: 'تحقق من عنوان العقد من مصادر رسمية',
+          langkah1P: 'لا تثق أبدًا بعنوان عقد ملصق في التعليقات أو الرسائل الخاصة أو المجموعات العشوائية. المحتالون يعشقون نسخ أسماء توكنات الميم.',
+          langkah2B: 'استخدم مالًا تستطيع تحمل خسارته',
+          langkah2P: 'توكنات الميم ترفيه عالي المخاطر. اعتبرها تذكرة حفل: ممتعة، لكن لا تستخدم مال البقالة.',
+          langkah3B: 'ابحث بنفسك، ثم اعقد ذراعيك',
+          langkah3P: 'اقرأ، تحقق، ثم قرر بنفسك. لا أحد يستطيع أن يعد بأن السهم سيشير دائمًا إلى الأعلى.',
+          caLabel: 'عنوان العقد الرسمي (CA)',
+          caNilai: 'غير معروض بعد',
+          caP: 'سيوضع عنوان عقد $STENKS الرسمي في هذا المربع بعد الإطلاق. وطالما هذا المربع فارغ، اعتبر كل عنوان عقد $STENKS متداول في الخارج <b>ليس</b> من هنا.',
+          btnSalin: 'انسخ رمز $STENKS',
+          faqJudul: 'أسئلة <span class="kuning">شائعة</span>',
+          faqSub: 'إجابات قصيرة، صادقة كوجه التميمة.',
+          faq1Q: 'ما هو $STENKS؟',
+          faq1P: 'توكن ميم يسخر من «stonks»: رجل ببدلة ووجه جامد وذراعين متقاطعتين، وسهم برتقالي يشير إلى الأعلى، وإملاء يخطئ عمدًا بحرف واحد. قيمته الأساسية هي الترفيه والمجتمع.',
+          faq2Q: 'هل لـ $STENKS فائدة؟',
+          faq2P: 'فائدته الرسمية: جعل الناس يبتسمون ويعقدون أذرعهم بثقة. وبخلاف ذلك، لا تتوقع وعودًا بتقنية ثورية — هذه الصفحة لن تختلقها.',
+          faq3Q: 'هل مخطط الضخ أعلاه هو السعر الحقيقي؟',
+          faq3P: 'لا. إنه لعبة تفاعلية في متصفحك: كل نقرة ترفع الخط. السعر الحقيقي لا يمكن التحقق منه إلا في الأسواق الرسمية بعد إطلاق التوكن، ولن يتحرك بهذه السلاسة.',
+          faq4Q: 'أين عنوان العقد الرسمي؟',
+          faq4P: 'غير معروض على هذه الصفحة بعد. بعد الإطلاق، سيوضع العنوان الرسمي في مربع «عنوان العقد» أعلاه. أي عنوان من مكان آخر — تعليقات، رسائل خاصة، مجموعات — اعتبره مزيفًا حتى يثبت العكس.',
+          faq5Q: 'هل هذه نصيحة مالية؟',
+          faq5P: 'إطلاقًا لا. هذه صفحة ميم. قرار الشراء أو عدمه لك بالكامل، والمخاطرة أيضًا. ابحث بنفسك ولا تستخدم مالًا تحتاجه.',
+          footerBesar: '$STENKS <span>▲</span> وجه جامد، سهم صاعد.',
+          footerP: '$STENKS مشروع ميم/ساخر. محتوى هذه الصفحة للترفيه، وليس نصيحة مالية، ولا دعوة للشراء، ولا وعدًا بالربح. توكنات الميم عالية المخاطر وقد تفقد قيمتها بالكامل. تحقق دائمًا من عنوان العقد من مصادر رسمية وابحث بنفسك.',
+          salinOk: 'نُسخ رمز $STENKS. الوجه يبقى جامدًا.',
+          salinGagal: 'تعذر النسخ التلقائي — الرمز هو: $STENKS',
+          pesan: [
+            [0, 'جامد', '<b>ما زال جامدًا.</b> الوجه لم يتحرك. اضغط PUMP لبدء الفوضى.'],
+            [1, 'بدأت الرائحة', '<b>الرائحة تبدأ.</b> ضخة واحدة. الحاجبان… ما زالا لا يتحركان.'],
+            [4, 'أقوى', '<b>تزداد قوة.</b> السهم البرتقالي يستعد. الذراعان ما زالتا متقاطعتين.'],
+            [9, 'STENKS!', '<b>STENKS!</b> حتى العينان تلمعان. هذه رائحة نجاح الميم.'],
+            [16, 'انفجار', '<b>مستوى الرائحة ينفجر.</b> الجيران أيضًا يعقدون أذرعهم.'],
+            [26, 'أسطوري', '<b>أسطوري.</b> أنت رسميًا ستينكر فخري. الوجه الجامد تقاعد رسميًا.']
+          ]
+        }
+        };
+
+        /* simpan teks Indonesia asli dari DOM */
+        var asli = {};
+        document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(function (el) {
+          var html = el.hasAttribute('data-i18n-html');
+          var kunci = html ? el.getAttribute('data-i18n-html') : el.getAttribute('data-i18n');
+          if (!(kunci in asli)) asli[kunci] = html ? el.innerHTML : el.textContent;
+        });
+        var metaDesc = document.querySelector('meta[name="description"]');
+        var imgHero = document.querySelector('.hero-foto img');
+        var bingkai = document.getElementById('bingkaiWajah');
+        var canvasEl = document.getElementById('grafik');
+        var donatEl = document.querySelector('.donat');
+        var navEl = document.querySelector('nav');
+        var grupBahasa = document.getElementById('pilihBahasa');
+        var asliLain = {
+          _title: document.title,
+          _desc: metaDesc ? metaDesc.getAttribute('content') : '',
+          _alt: imgHero ? imgHero.getAttribute('alt') : '',
+          _bingkai: bingkai ? bingkai.getAttribute('aria-label') : '',
+          _canvas: canvasEl ? canvasEl.getAttribute('aria-label') : '',
+          _donat: donatEl ? donatEl.getAttribute('aria-label') : '',
+          _nav: navEl ? navEl.getAttribute('aria-label') : '',
+          _bahasa: grupBahasa ? grupBahasa.getAttribute('aria-label') : ''
+        };
+
+        window.STENKS_I18N = { lang: 'id', pesan: null, salinOk: null, salinGagal: null };
+
+        function terapkan(lang) {
+          var kamus = T[lang] || null;
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(function (el) {
+            var html = el.hasAttribute('data-i18n-html');
+            var kunci = html ? el.getAttribute('data-i18n-html') : el.getAttribute('data-i18n');
+            var nilai = kamus && kamus[kunci] != null ? kamus[kunci] : asli[kunci];
+            if (nilai == null) return;
+            if (html) el.innerHTML = nilai; else el.textContent = nilai;
+          });
+          function ambil(k) { return kamus && kamus[k] != null ? kamus[k] : asliLain[k]; }
+          document.title = ambil('_title');
+          if (metaDesc) metaDesc.setAttribute('content', ambil('_desc'));
+          if (imgHero) imgHero.setAttribute('alt', ambil('_alt'));
+          if (bingkai) bingkai.setAttribute('aria-label', ambil('_bingkai'));
+          if (canvasEl) canvasEl.setAttribute('aria-label', ambil('_canvas'));
+          if (donatEl) donatEl.setAttribute('aria-label', ambil('_donat'));
+          if (navEl) navEl.setAttribute('aria-label', ambil('_nav'));
+          if (grupBahasa) grupBahasa.setAttribute('aria-label', ambil('_bahasa'));
+          window.STENKS_I18N = {
+            lang: lang,
+            pesan: kamus ? kamus.pesan : null,
+            salinOk: kamus ? kamus.salinOk : null,
+            salinGagal: kamus ? kamus.salinGagal : null
+          };
+          document.querySelectorAll('#pilihBahasa button').forEach(function (b) {
+            var aktif = b.getAttribute('data-lang') === lang;
+            b.classList.toggle('aktif', aktif);
+            b.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+          });
+          document.dispatchEvent(new CustomEvent('stenks:bahasa', { detail: { lang: lang } }));
+        }
+
+        if (grupBahasa) {
+          grupBahasa.addEventListener('click', function (e) {
+            var b = e.target.closest('button[data-lang]');
+            if (b) terapkan(b.getAttribute('data-lang'));
+          });
+        }
+      })();
+    </script>
     <script>
       (function () {
         var canvas = document.getElementById('grafik');
@@ -641,7 +1395,7 @@
         var titik = [0.12, 0.12, 0.13, 0.12];
         var pumps = 0;
 
-        var pesan = [
+        var pesanId = [
           [0,  'DATAR',        '<b>Masih datar.</b> Wajahnya belum bergerak. Tekan PUMP untuk memulai kekacauan.'],
           [1,  'TERCIUM',      '<b>Bau mulai tercium.</b> Satu pump. Alisnya… tetap tidak bergerak.'],
           [4,  'MENYENGAT',    '<b>Makin menyengat.</b> Panah oranye mulai pemanasan. Tangan tetap dilipat.'],
@@ -725,6 +1479,7 @@
         }
 
         function perbaruiStatus() {
+          var pesan = (window.STENKS_I18N && window.STENKS_I18N.pesan) || pesanId;
           var aktif = pesan[0];
           pesan.forEach(function (p) { if (pumps >= p[0]) aktif = p; });
           statusLayar.textContent = aktif[1];
@@ -759,13 +1514,14 @@
         window.addEventListener('resize', ukuranCanvas);
         ukuranCanvas();
         perbaruiStatus();
+        document.addEventListener('stenks:bahasa', perbaruiStatus);
 
         // salin ticker
         var tombolSalin = document.getElementById('tombolSalin');
         var umpanSalin = document.getElementById('umpanSalin');
         tombolSalin.addEventListener('click', function () {
-          function berhasil() { umpanSalin.textContent = 'Ticker $STENKS tersalin. Wajah tetap datar.'; }
-          function gagal() { umpanSalin.textContent = 'Gagal menyalin otomatis — ticker-nya: $STENKS'; }
+          function berhasil() { umpanSalin.textContent = (window.STENKS_I18N && window.STENKS_I18N.salinOk) || 'Ticker $STENKS tersalin. Wajah tetap datar.'; }
+          function gagal() { umpanSalin.textContent = (window.STENKS_I18N && window.STENKS_I18N.salinGagal) || 'Gagal menyalin otomatis — ticker-nya: $STENKS'; }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText('$STENKS').then(berhasil, gagal);
           } else {
